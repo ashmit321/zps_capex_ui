@@ -1,0 +1,60 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "4.0"
+metadata:
+  name: appropriationrequestv2
+type: application
+framework:
+  name: SAPUI5
+  version: 1.108.39
+  libraries:
+    - name: sap.m
+    - name: sap.ui.core
+    - name: sap.ushell
+    - name: sap.f
+    - name: sap.ui.comp
+    - name: sap.ui.generic.app
+    - name: sap.suite.ui.generic.template
+    - name: themelib_sap_horizon
+server:
+  customMiddleware:
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        flp:
+          theme: sap_horizon
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertErrors: false # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be accepted
+        backend:
+          - path: /sap
+            url: http://vhresds4ci.sap.shreecement.com:44300
+            client: '300'
+            destination: btp-fiori-dev
+          - path: /resources/sap/se/mi/plm/lib/attachmentservice
+            pathPrefix: /sap/bc/ui5_ui5/sap/plm_ath_cres1
+            url: http://vhresds4ci.sap.shreecement.com:44300
+            destination: btp-fiori-dev
+          - path: /resources/sap/s4h/cfnd/featuretoggle
+            pathPrefix: /sap/bc/ui5_ui5/sap/featuretoggles1
+            url: http://vhresds4ci.sap.shreecement.com:44300
+            destination: btp-fiori-dev
+    - name: sap-fe-mockserver
+      beforeMiddleware: csp
+      configuration:
+        mountPath: /
+        services:
+          - urlPath: /sap/opu/odata/sap/ZUI_PS_APPROPRIATIONREQ_02
+            metadataPath: ./webapp/localService/mainService/metadata.xml
+            mockdataPath: ./webapp/localService/mainService/data
+            generateMockData: true
+        annotations:
+          - localPath: ./webapp/localService/mainService/ZUI_PS_APPROPRIATIONREQ_02_VAN.xml
+            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZUI_PS_APPROPRIATIONREQ_02_VAN',Version='0001')/$value/

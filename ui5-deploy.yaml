@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "4.0"
+metadata:
+  name: appropriationrequestv2
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: btp-fiori-dev-200
+          url: http://vhresds4ci.sap.shreecement.com:44300
+          client: '200'
+        app:
+          name: ZPS_CAPARV2
+          description: Appropriation Request Create and Maintain
+          package: ZPS_CAPEX
+          transport: DS4K957254
+        exclude:
+          - /test/

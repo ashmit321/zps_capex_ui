@@ -1,0 +1,25 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:mvc="sap.ui.core.mvc">
+    <VBox >
+        <FeedInput
+            post="onPost"
+            showIcon="false">
+        </FeedInput>
+        <List
+            items="{
+                path: '/Comments',
+                sorter: { path: 'Createdat', descending: true }
+            }"            
+            id="commentListId" >
+            <FeedListItem
+                sender="{Createdby}({CreatedByName})"
+                timestamp="{
+                    path: 'Createdat',
+                    type: 'sap.ui.model.type.DateTime',
+                    formatOptions: { style: 'medium' }
+                }"
+                text="{Comments}">
+                <FeedListItemAction text="Delete" icon="sap-icon://delete" key="Delete" press="onDeletePressed" visible="{ActionFlag}"/>
+            </FeedListItem>
+        </List>
+    </VBox>
+</core:FragmentDefinition>
