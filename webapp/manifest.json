@@ -16,6 +16,10 @@
       "toolsId": "7fcede84-6cf4-454a-a83b-1ed8f50d8d94"
     },
     "dataSources": {
+      "ZUI_PS_APPROPRIATIONREQ_02_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZUI_PS_APPROPRIATIONREQ_02_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation"
+      },
       "annotation": {
         "type": "ODataAnnotation",
         "uri": "annotations/annotation.xml",
@@ -28,6 +32,7 @@
         "type": "OData",
         "settings": {
           "annotations": [
+            "ZUI_PS_APPROPRIATIONREQ_02_VAN",
             "annotation"
           ],
           "localUri": "localService/mainService/metadata.xml",

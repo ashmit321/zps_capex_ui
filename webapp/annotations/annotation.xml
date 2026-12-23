@@ -294,6 +294,51 @@
                     </Record>
                 </Annotation>
             </Annotations>
+            <!-- Re-read the parent AR after an activity action so the activity summary (Actv* fields) is not stale -->
+            <Annotations Target="cds_zui_ps_appropriationreq.cds_zui_ps_appropriationreq_Entities/startActivity">
+                <Annotation Term="com.sap.vocabularies.Common.v1.SideEffects" Qualifier="RefreshSummaryOnStart">
+                    <Record Type="com.sap.vocabularies.Common.v1.SideEffectsType">
+                        <PropertyValue Property="TargetEntities">
+                            <Collection>
+                                <NavigationPropertyPath>to_Parent</NavigationPropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.cds_zui_ps_appropriationreq_Entities/completeActivity">
+                <Annotation Term="com.sap.vocabularies.Common.v1.SideEffects" Qualifier="RefreshSummaryOnComplete">
+                    <Record Type="com.sap.vocabularies.Common.v1.SideEffectsType">
+                        <PropertyValue Property="TargetEntities">
+                            <Collection>
+                                <NavigationPropertyPath>to_Parent</NavigationPropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.cds_zui_ps_appropriationreq_Entities/cancelActivity">
+                <Annotation Term="com.sap.vocabularies.Common.v1.SideEffects" Qualifier="RefreshSummaryOnCancel">
+                    <Record Type="com.sap.vocabularies.Common.v1.SideEffectsType">
+                        <PropertyValue Property="TargetEntities">
+                            <Collection>
+                                <NavigationPropertyPath>to_Parent</NavigationPropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.cds_zui_ps_appropriationreq_Entities/updateProgress">
+                <Annotation Term="com.sap.vocabularies.Common.v1.SideEffects" Qualifier="RefreshSummaryOnProgress">
+                    <Record Type="com.sap.vocabularies.Common.v1.SideEffectsType">
+                        <PropertyValue Property="TargetEntities">
+                            <Collection>
+                                <NavigationPropertyPath>to_Parent</NavigationPropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
         </Schema>
     </edmx:DataServices>
 </edmx:Edmx>
