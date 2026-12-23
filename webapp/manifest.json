@@ -1,228 +1,246 @@
 {
-    "_version": "1.48.0",
-    "sap.app": {
-        "id": "appropriationrequestv2",
-        "type": "application",
-        "i18n": "i18n/i18n.properties",
-        "applicationVersion": {
-            "version": "0.0.1"
-        },
-        "title": "{{appTitle}}",
-        "description": "{{appDescription}}",
-        "resources": "resources.json",
-        "sourceTemplate": {
-            "id": "@sap/generator-fiori:lrop",
-            "version": "1.20.2",
-            "toolsId": "7fcede84-6cf4-454a-a83b-1ed8f50d8d94"
-        },
-        "dataSources": {
-            "ZUI_PS_APPROPRIATIONREQ_02_VAN": {
-                "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZUI_PS_APPROPRIATIONREQ_02_VAN',Version='0001')/$value/",
-                "type": "ODataAnnotation",
-                "settings": {
-                    "localUri": "localService/mainService/ZUI_PS_APPROPRIATIONREQ_02_VAN.xml"
-                }
-            },
-            "annotation": {
-                "type": "ODataAnnotation",
-                "uri": "annotations/annotation.xml",
-                "settings": {
-                    "localUri": "annotations/annotation.xml"
-                }
-            },
-            "mainService": {
-                "uri": "/sap/opu/odata/sap/ZUI_PS_APPROPRIATIONREQ_02/",
-                "type": "OData",
-                "settings": {
-                    "annotations": [
-                        "ZUI_PS_APPROPRIATIONREQ_02_VAN",
-                        "annotation"
-                    ],
-                    "localUri": "localService/mainService/metadata.xml",
-                    "odataVersion": "2.0"
-                }
-            }
-        }
+  "_version": "1.48.0",
+  "sap.app": {
+    "id": "appropriationrequestv2",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
     },
-    "sap.ui": {
-        "technology": "UI5",
-        "icons": {
-            "icon": "",
-            "favIcon": "",
-            "phone": "",
-            "phone@2": "",
-            "tablet": "",
-            "tablet@2": ""
-        },
-        "deviceTypes": {
-            "desktop": true,
-            "tablet": true,
-            "phone": true
-        }
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:lrop",
+      "version": "1.20.2",
+      "toolsId": "7fcede84-6cf4-454a-a83b-1ed8f50d8d94"
     },
-    "sap.ui5": {
-        "flexEnabled": true,
-        "dependencies": {
-            "minUI5Version": "1.108.39",
-            "libs": {
-                "sap.m": {},
-                "sap.ui.core": {},
-                "sap.ushell": {},
-                "sap.f": {},
-                "sap.ui.comp": {},
-                "sap.ui.generic.app": {},
-                "sap.suite.ui.generic.template": {},
-                "sap.se.mi.plm.lib.attachmentservice": {}
-            },
-            "components": {}
-        },
-        "componentUsages": {
-            "attachmentReuseComponent": {
-                "name": "sap.se.mi.plm.lib.attachmentservice.attachment.components.stcomponent",
-                "lazy": true
-            }
-        },
-        "contentDensities": {
-            "compact": true,
-            "cozy": true
-        },
-        "models": {
-            "i18n": {
-                "type": "sap.ui.model.resource.ResourceModel",
-                "settings": {
-                    "bundleName": "appropriationrequestv2.i18n.i18n"
-                }
-            },
-            "": {
-                "dataSource": "mainService",
-                "preload": true,
-                "settings": {
-                    "defaultBindingMode": "TwoWay",
-                    "defaultCountMode": "Inline",
-                    "refreshAfterChange": false,
-                    "metadataUrlParams": {
-                        "sap-value-list": "none"
-                    }
-                }
-            },
-            "@i18n": {
-                "type": "sap.ui.model.resource.ResourceModel",
-                "uri": "i18n/i18n.properties"
-            }
-        },
-        "resources": {
-            "css": []
-        },
-        "routing": {
-            "config": {},
-            "routes": [],
-            "targets": {}
-        },
-        "extends": {
-            "extensions": {
-                "sap.ui.viewExtensions": {
-                    "sap.suite.ui.generic.template.ObjectPage.view.Details": {
-                        "AfterFacet|AppropriationRequest|Approvals": {
-                            "type": "XML",
-                            "className": "sap.ui.core.Fragment",
-                            "fragmentName": "appropriationrequestv2.ext.fragment.CommentsSection",
-                            "sap.ui.generic.app": {
-                                "title": "Comments"
-                            }
-                        }
-                    }
-                },
-                "sap.ui.controllerExtensions": {
-                    "sap.suite.ui.generic.template.ObjectPage.view.Details": {
-                        "controllerName": "appropriationrequestv2.ext.controller.ObjectPageExt",
-                        "sap.ui.generic.app": {
-                            "AppropriationRequest": {
-                                "EntitySet": "AppropriationRequest",
-                                "Header": {}
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    },
-    "sap.ui.generic.app": {
-        "_version": "1.3.0",
+    "dataSources": {
+      "annotation": {
+        "type": "ODataAnnotation",
+        "uri": "annotations/annotation.xml",
         "settings": {
-            "forceGlobalRefresh": false,
-            "objectPageHeaderType": "Dynamic",
-            "considerAnalyticalParameters": true,
-            "showDraftToggle": false
+          "localUri": "annotations/annotation.xml"
+        }
+      },
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZUI_PS_APPROPRIATIONREQ_02/",
+        "type": "OData",
+        "settings": {
+          "annotations": [
+            "annotation"
+          ],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.108.39",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.ushell": {},
+        "sap.f": {},
+        "sap.ui.comp": {},
+        "sap.ui.generic.app": {},
+        "sap.suite.ui.generic.template": {},
+        "sap.suite.ui.commons": {},
+        "sap.se.mi.plm.lib.attachmentservice": {}
+      },
+      "components": {}
+    },
+    "componentUsages": {
+      "attachmentReuseComponent": {
+        "name": "sap.se.mi.plm.lib.attachmentservice.attachment.components.stcomponent",
+        "lazy": true
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "appropriationrequestv2.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Inline",
+          "refreshAfterChange": false,
+          "metadataUrlParams": {
+            "sap-value-list": "none"
+          }
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "resources": {
+      "css": []
+    },
+    "routing": {
+      "config": {},
+      "routes": [],
+      "targets": {}
+    },
+    "extends": {
+      "extensions": {
+        "sap.ui.viewExtensions": {
+          "sap.suite.ui.generic.template.ObjectPage.view.Details": {
+            "AfterFacet|AppropriationRequest|Approvals": {
+              "type": "XML",
+              "className": "sap.ui.core.Fragment",
+              "fragmentName": "appropriationrequestv2.ext.fragment.CommentsSection",
+              "sap.ui.generic.app": {
+                "title": "Comments"
+              }
+            },
+            "AfterHeaderFacet|AppropriationRequest|headerEditable::Header": {
+              "type": "XML",
+              "className": "sap.ui.core.Fragment",
+              "fragmentName": "appropriationrequestv2.ext.fragment.ProcessFlowHeader"
+            }
+          }
+        },
+        "sap.ui.controllerExtensions": {
+          "sap.suite.ui.generic.template.ObjectPage.view.Details": {
+            "controllerName": "appropriationrequestv2.ext.controller.ObjectPageExt",
+            "sap.ui.generic.app": {
+              "AppropriationRequest": {
+                "EntitySet": "AppropriationRequest",
+                "Header": {}
+              }
+            }
+          },
+          "sap.suite.ui.generic.template.ListReport.view.ListReport": {
+            "controllerName": "appropriationrequestv2.ext.controller.ListReportExt",
+            "sap.ui.generic.app": {
+              "AppropriationRequest": {
+                "EntitySet": "AppropriationRequest",
+                "Actions": {
+                  "onPrintAR": {
+                    "id": "onPrintARButton",
+                    "text": "Print AR",
+                    "press": "onPrintAR",
+                    "requiresSelection": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.ui.generic.app": {
+    "_version": "1.3.0",
+    "settings": {
+      "forceGlobalRefresh": false,
+      "objectPageHeaderType": "Dynamic",
+      "considerAnalyticalParameters": true,
+      "showDraftToggle": false
+    },
+    "pages": {
+      "ListReport|AppropriationRequest": {
+        "entitySet": "AppropriationRequest",
+        "component": {
+          "name": "sap.suite.ui.generic.template.ListReport",
+          "list": true,
+          "settings": {
+            "condensedTableLayout": true,
+            "smartVariantManagement": true,
+            "enableTableFilterInPageVariant": true,
+            "filterSettings": {
+              "dateSettings": {
+                "useDateRange": true
+              }
+            },
+            "tableSettings": {
+              "type": "ResponsiveTable",
+              "multiSelect": true
+            },
+            "dataLoadSettings": {
+              "loadDataOnAppLaunch": "always"
+            }
+          }
         },
         "pages": {
-            "ListReport|AppropriationRequest": {
-                "entitySet": "AppropriationRequest",
-                "component": {
-                    "name": "sap.suite.ui.generic.template.ListReport",
-                    "list": true,
-                    "settings": {
-                        "condensedTableLayout": true,
-                        "smartVariantManagement": true,
-                        "enableTableFilterInPageVariant": true,
-                        "filterSettings": {
-                            "dateSettings": {
-                                "useDateRange": true
-                            }
-                        },
-                        "tableSettings": {
-                            "type": "ResponsiveTable"
-                        },
-                        "dataLoadSettings": {
-                            "loadDataOnAppLaunch": "always"
-                        }
-                    }
-                },
-                "pages": {
-                    "ObjectPage|AppropriationRequest": {
-                        "entitySet": "AppropriationRequest",
-                        "defaultLayoutTypeIfExternalNavigation": "MidColumnFullScreen",
-                        "component": {
-                            "name": "sap.suite.ui.generic.template.ObjectPage",
-                            "settings": {
-                                "sections": {
-                                    "Materials": {
-                                        "createMode": "inline"
-                                    },
-                                    "Services": {
-                                        "createMode": "inline"
-                                    }
-                                }
-                            }
-                        },
-                        "embeddedComponents": {
-                            "attachmentforar": {
-                                "id": "attachmentforar",
-                                "componentUsage": "attachmentReuseComponent",
-                                "title": "Attachments",
-                                "groupTitle": "Attachments",
-                                "settings": {
-                                    "mode": "C",
-                                    "objectType": "BUS2104",
-                                    "objectKey": "{ArNumber}",
-                                    "isDraft": false,
-                                    "atttributeHandling": {
-                                        "_VisibleActions": {
-                                            "DELETE": true,
-                                            "ADD": true,
-                                            "ADDURL": true,
-                                            "DOWNLOAD": true
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
+          "ObjectPage|AppropriationRequest": {
+            "entitySet": "AppropriationRequest",
+            "defaultLayoutTypeIfExternalNavigation": "MidColumnFullScreen",
+            "component": {
+              "name": "sap.suite.ui.generic.template.ObjectPage",
+              "settings": {
+                "sections": {
+                  "Materials": {
+                    "createMode": "inline"
+                  },
+                  "Services": {
+                    "createMode": "inline"
+                  },
+                  "Activities": {
+                    "createMode": "inline"
+                  }
                 }
+              }
+            },
+            "embeddedComponents": {
+              "attachmentforar": {
+                "id": "attachmentforar",
+                "componentUsage": "attachmentReuseComponent",
+                "title": "Attachments",
+                "groupTitle": "Attachments",
+                "settings": {
+                  "mode": "C",
+                  "objectType": "BUS2104",
+                  "objectKey": "{ArNumber}",
+                  "isDraft": false,
+                  "atttributeHandling": {
+                    "_VisibleActions": {
+                      "DELETE": true,
+                      "ADD": true,
+                      "ADDURL": true,
+                      "DOWNLOAD": true
+                    }
+                  }
+                }
+              }
             }
+          }
         }
-    },
-    "sap.fiori": {
-        "registrationIds": [],
-        "archeType": "transactional"
+      }
     }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "transactional"
+  }
 }

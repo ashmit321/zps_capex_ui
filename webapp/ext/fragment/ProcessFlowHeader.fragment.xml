@@ -1,0 +1,32 @@
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:commons="sap.suite.ui.commons">
+    <VBox id="processFlowHeaderBox" width="100%">
+        <ScrollContainer
+            id="processFlowScroll"
+            width="100%"
+            height="130px"
+            horizontal="true"
+            vertical="false"
+            visible="{= ${processFlow>/lanes}.length > 0 }">
+            <commons:ProcessFlow
+                id="arProcessFlow"
+                scrollable="true"
+                wheelZoomable="false"
+                lanes="{processFlow>/lanes}">
+                <commons:lanes>
+                    <commons:ProcessFlowLaneHeader
+                        laneId="{processFlow>laneId}"
+                        iconSrc="{processFlow>iconSrc}"
+                        text="{processFlow>text}"
+                        position="{processFlow>position}"
+                        state="{processFlow>state}"
+                        tooltip="{processFlow>details}"
+                        press="onProcessFlowLanePress"/>
+                </commons:lanes>
+            </commons:ProcessFlow>
+        </ScrollContainer>
+        <Text
+            id="processFlowEmptyText"
+            text="{i18n>processFlowNotSubmitted}"
+            visible="{= ${processFlow>/loaded} &amp;&amp; ${processFlow>/lanes}.length === 0 }"/>
+    </VBox>
+</core:FragmentDefinition>

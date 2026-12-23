@@ -52,6 +52,13 @@
                 <Property Name="SalesOrganization" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Sls Organization ICB" sap:quickinfo="Sales Organization for Intercompany Billing"/>
                 <Property Name="DistributionChannel" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Distribution Channel"/>
             </EntityType>
+            <EntityType Name="I_AssetClassStdVHType" sap:label="Asset Class" sap:value-list="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="AssetClass"/>
+                </Key>
+                <Property Name="AssetClass" Type="Edm.String" Nullable="false" MaxLength="8" sap:display-format="UpperCase" sap:text="AssetClass_Text" sap:label="Asset Class"/>
+                <Property Name="AssetClass_Text" Type="Edm.String" MaxLength="20" sap:label="Short Text" sap:quickinfo="Short Text for Asset Class Name" sap:creatable="false" sap:updatable="false"/>
+            </EntityType>
             <EntityType Name="I_BusinessPartnerVHType" sap:label="Business Partner Value Help" sap:value-list="true" sap:content-version="1">
                 <Key>
                     <PropertyRef Name="BusinessPartner"/>
@@ -294,6 +301,26 @@
                 <Property Name="StandardWorkQuantityUnit" Type="Edm.String" MaxLength="3" sap:label="Work Unit" sap:quickinfo="Unit of Measure of Work" sap:semantics="unit-of-measure"/>
                 <Property Name="StandardWorkFormulaParamGroup" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Standard Value Key"/>
             </EntityType>
+            <EntityType Name="ARPrintPdfType" sap:label="AR print: merged PDF of selected ARs" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ArNumber"/>
+                </Key>
+                <Property Name="ArNumber" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="FileName" Type="Edm.String" MaxLength="60"/>
+                <Property Name="ArCount" Type="Edm.Int32"/>
+                <Property Name="Message" Type="Edm.String" MaxLength="255"/>
+                <Property Name="PdfBase64" Type="Edm.String"/>
+            </EntityType>
+            <EntityType Name="ARTatPdfType" sap:label="AR TAT report: one PDF of selected ARs" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ArNumber"/>
+                </Key>
+                <Property Name="ArNumber" Type="Edm.String" Nullable="false" MaxLength="12"/>
+                <Property Name="FileName" Type="Edm.String" MaxLength="60"/>
+                <Property Name="ArCount" Type="Edm.Int32"/>
+                <Property Name="Message" Type="Edm.String" MaxLength="255"/>
+                <Property Name="PdfBase64" Type="Edm.String"/>
+            </EntityType>
             <EntityType Name="AppropriationRequestType" sap:label="Consumption ZR_PS_AppropriationRequest" sap:content-version="1">
                 <Key>
                     <PropertyRef Name="ar_uuid"/>
@@ -301,8 +328,10 @@
                 </Key>
                 <Property Name="ApproveAR_ac" Type="Edm.Boolean" sap:label="Dyn. Action Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="Edit_ac" Type="Edm.Boolean" sap:label="Dyn. Action Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="loadStandardActivities_ac" Type="Edm.Boolean" sap:label="Dyn. Action Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="RejectAR_ac" Type="Edm.Boolean" sap:label="Dyn. Action Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="submitForApproval_ac" Type="Edm.Boolean" sap:label="Dyn. Action Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ApplicantNumber_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="approveprojectcost_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="ArCountry_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="ArName_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
@@ -321,6 +350,7 @@
                 <Property Name="Expectedsavannum_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="Expectedstartdate_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="Expectedstartend_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FinalAssetClass_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="InvestementReason_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="Jobbenefits_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="Laborcharge_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
@@ -328,7 +358,9 @@
                 <Property Name="Paybackmonth_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="Paybackyear_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="PersonResponsible_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PersonResponsibleNumber_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="Plant_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ProjectNature_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="ProjectProfile_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="ReqBusinessArea_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="ReqCostCenter_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
@@ -352,16 +384,18 @@
                 <Property Name="ZJobnature_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="Delete_mc" Type="Edm.Boolean" sap:label="Dyn. Method Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="Update_mc" Type="Edm.Boolean" sap:label="Dyn. Method Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="to_ArActivities_oc" Type="Edm.Boolean" sap:label="Dynamic CbA-Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="to_ArMaterials_oc" Type="Edm.Boolean" sap:label="Dynamic CbA-Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="to_ArServices_oc" Type="Edm.Boolean" sap:label="Dynamic CbA-Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="ar_uuid" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:quickinfo="Global Unique ID for table"/>
                 <Property Name="ArNumber" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Character Field of Length 12" sap:heading="" sap:creatable="false" sap:updatable="false"/>
                 <Property Name="ArType" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Approp.request type" sap:quickinfo="Appropriation request type"/>
                 <Property Name="ArNumberExt" Type="Edm.String" MaxLength="24" sap:display-format="UpperCase" sap:text="ArName" sap:label="AR Number" sap:quickinfo="Character field length 24" sap:creatable="false" sap:updatable="false"/>
-                <Property Name="ArName" Type="Edm.String" MaxLength="50" sap:field-control="ArName_fc" sap:label="Name" sap:quickinfo="Description of appropriation request"/>
+                <Property Name="ArName" Type="Edm.String" MaxLength="50" sap:field-control="ArName_fc" sap:label="Project Name" sap:quickinfo="Description of appropriation request"/>
                 <Property Name="ObjectNumber" Type="Edm.String" MaxLength="22" sap:display-format="UpperCase" sap:label="Object number"/>
                 <Property Name="ArObjectCurrent" Type="Edm.String" MaxLength="5" sap:display-format="UpperCase" sap:field-control="ArObjectCurrent_fc" sap:label="Project Currency" sap:quickinfo="Object currency of the appropriation request" sap:value-list="standard" sap:semantics="currency-code"/>
-                <Property Name="CreatedBy" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Created By" sap:quickinfo="Name of Person Responsible for Creating the Object"/>
+                <Property Name="CreatedBy" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:text="CreateByName" sap:label="Created By" sap:quickinfo="Name of Person Responsible for Creating the Object" sap:value-list="standard"/>
+                <Property Name="CreateByName" Type="Edm.String" MaxLength="80" sap:label="Creator Name" sap:quickinfo="User Description"/>
                 <Property Name="CreatedAt" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Created On" sap:quickinfo="Record Created On"/>
                 <Property Name="ChangedBy" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Changed By" sap:quickinfo="Name of Person Who Changed Object"/>
                 <Property Name="ChangedAt" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Changed on" sap:quickinfo="Date on which object was last changed"/>
@@ -389,7 +423,7 @@
                 <Property Name="ReqExtAuthFlag" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="External authorities" sap:quickinfo="Required by external authorities"/>
                 <Property Name="OrderType" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Order Type"/>
                 <Property Name="ProjectProfile" Type="Edm.String" MaxLength="7" sap:display-format="UpperCase" sap:field-control="ProjectProfile_fc" sap:label="Project Profile" sap:value-list="fixed-values"/>
-                <Property Name="ArPlannedApprovalDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:field-control="ArPlannedApprovalDate_fc" sap:label="Planned approval" sap:quickinfo="Planned approval date for appropriation request"/>
+                <Property Name="ArPlannedApprovalDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:field-control="ArPlannedApprovalDate_fc" sap:label="Implementation End" sap:quickinfo="Planned approval date for appropriation request"/>
                 <Property Name="ArPlannedApprovalYear" Type="Edm.String" MaxLength="4" sap:display-format="NonNegative" sap:field-control="ArPlannedApprovalYear_fc" sap:label="Approval year" sap:quickinfo="Approval year for appropriation request"/>
                 <Property Name="ArPlannedLocation" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:field-control="ArPlannedLocation_fc" sap:label="Location" sap:quickinfo="Planned location of appropriation request" sap:value-list="standard"/>
                 <Property Name="ProgramType" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Program type"/>
@@ -397,8 +431,9 @@
                 <Property Name="WorkFlowStartedFlag" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Workflow started" sap:quickinfo="Indicator: Workflow was started"/>
                 <Property Name="ObjectClass" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Component of the Version Number" sap:heading=""/>
                 <Property Name="ArStrategicFlag" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Strategic app.req." sap:quickinfo="Strategic Appropriation Request"/>
-                <Property Name="Assetclass" Type="Edm.String" MaxLength="8" sap:display-format="UpperCase" sap:field-control="Assetclass_fc" sap:label="Asset Class"/>
-                <Property Name="AUC" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:field-control="AUC_fc" sap:label="Asset" sap:quickinfo="Main Asset Number"/>
+                <Property Name="Assetclass" Type="Edm.String" MaxLength="8" sap:display-format="UpperCase" sap:field-control="Assetclass_fc" sap:label="Asset Class" sap:value-list="standard"/>
+                <Property Name="FinalAssetClass" Type="Edm.String" MaxLength="8" sap:display-format="UpperCase" sap:field-control="FinalAssetClass_fc" sap:label="Final Asset Class" sap:quickinfo="Asset Class" sap:value-list="standard"/>
+                <Property Name="AUC" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:field-control="AUC_fc" sap:label="Asset" sap:quickinfo="Main Asset Number" sap:value-list="standard"/>
                 <Property Name="workcenter" Type="Edm.String" MaxLength="8" sap:display-format="UpperCase" sap:field-control="workcenter_fc" sap:label="Department" sap:quickinfo="Work Center" sap:value-list="standard"/>
                 <Property Name="Arsection" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:field-control="Arsection_fc" sap:label="Section" sap:quickinfo="Plant Section" sap:value-list="standard"/>
                 <Property Name="Requestnature" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:field-control="Requestnature_fc" sap:label="Request Nature" sap:value-list="fixed-values"/>
@@ -410,10 +445,10 @@
                 <Property Name="Expectedsavannum" Type="Edm.Decimal" Precision="11" Scale="3" sap:field-control="Expectedsavannum_fc" sap:unit="ReadOnlyCurrencyKey" sap:variable-scale="true" sap:label="Savings Per Annum" sap:quickinfo="Expected Saving Per Annum"/>
                 <Property Name="Expectedstartdate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:field-control="Expectedstartdate_fc" sap:label="Expected Date Of Commencement" sap:quickinfo="Expected Start Date"/>
                 <Property Name="Expectedstartend" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:field-control="Expectedstartend_fc" sap:label="Expected Date Of Completion" sap:quickinfo="Expected End Date"/>
-                <Property Name="Laborcharge" Type="Edm.Decimal" Precision="17" Scale="3" sap:field-control="Laborcharge_fc" sap:unit="ReadOnlyCurrencyKey" sap:variable-scale="true" sap:label="Labour Charge"/>
-                <Property Name="Contingency" Type="Edm.Decimal" Precision="17" Scale="3" sap:field-control="Contingency_fc" sap:unit="ReadOnlyCurrencyKey" sap:variable-scale="true" sap:label="Contingency"/>
-                <Property Name="totalprojectcost" Type="Edm.Decimal" Precision="17" Scale="3" sap:unit="ReadOnlyCurrencyKey" sap:variable-scale="true" sap:label="Proposed Cost Of Project" sap:quickinfo="Total Project Cost" sap:creatable="false" sap:updatable="false"/>
-                <Property Name="approveprojectcost" Type="Edm.Decimal" Precision="17" Scale="3" sap:field-control="approveprojectcost_fc" sap:unit="ReadOnlyCurrencyKey" sap:variable-scale="true" sap:label="Approved Cost Of Project" sap:quickinfo="Approved Project Cost"/>
+                <Property Name="Laborcharge" Type="Edm.Decimal" Precision="30" Scale="3" sap:field-control="Laborcharge_fc" sap:unit="ReadOnlyCurrencyKey" sap:variable-scale="true" sap:label="Labour Charge"/>
+                <Property Name="Contingency" Type="Edm.Decimal" Precision="30" Scale="3" sap:field-control="Contingency_fc" sap:unit="ReadOnlyCurrencyKey" sap:variable-scale="true" sap:label="Contingency"/>
+                <Property Name="totalprojectcost" Type="Edm.Decimal" Precision="30" Scale="3" sap:unit="ReadOnlyCurrencyKey" sap:variable-scale="true" sap:label="Proposed Cost Of Project" sap:quickinfo="Total Project Cost" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="approveprojectcost" Type="Edm.Decimal" Precision="30" Scale="3" sap:field-control="approveprojectcost_fc" sap:unit="ReadOnlyCurrencyKey" sap:variable-scale="true" sap:label="Approved Cost Of Project" sap:quickinfo="Approved Project Cost"/>
                 <Property Name="ZJobnature" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:field-control="ZJobnature_fc" sap:label="Nature Of Job" sap:value-list="fixed-values"/>
                 <Property Name="ZContractorcivil" Type="Edm.String" MaxLength="50" sap:field-control="ZContractorcivil_fc" sap:label="Contractor Name Civil" sap:quickinfo="Contractor Name" sap:value-list="standard"/>
                 <Property Name="ZContractormech" Type="Edm.String" MaxLength="50" sap:field-control="ZContractormech_fc" sap:label="Contractor Name Mechanical" sap:quickinfo="Contractor Name" sap:value-list="standard"/>
@@ -424,10 +459,24 @@
                 <Property Name="VCAPPROVALNEED" Type="Edm.Boolean" sap:display-format="UpperCase" sap:field-control="VCAPPROVALNEED_fc" sap:label="VC Approval Needed" sap:quickinfo="General Flag"/>
                 <Property Name="lastchangeddatetime" Type="Edm.DateTimeOffset" Precision="0" sap:label="Time Stamp" sap:quickinfo="UTC Time Stamp in Short Form (YYYYMMDDhhmmss)"/>
                 <Property Name="AR_Longtext" Type="Edm.String" MaxLength="255" sap:field-control="AR_Longtext_fc" sap:label="Job Details" sap:quickinfo="AR Long Text" sap:sortable="false" sap:filterable="false"/>
-                <Property Name="materialcost" Type="Edm.Decimal" Precision="17" Scale="3" sap:unit="ReadOnlyCurrencyKey" sap:variable-scale="true" sap:label="Total Material Cost" sap:quickinfo="Total Project Cost" sap:creatable="false" sap:updatable="false"/>
-                <Property Name="servicecost" Type="Edm.Decimal" Precision="17" Scale="3" sap:unit="ReadOnlyCurrencyKey" sap:variable-scale="true" sap:label="Total Service Cost" sap:quickinfo="Total Project Cost" sap:creatable="false" sap:updatable="false"/>
-                <Property Name="ArStaus" Type="Edm.String" MaxLength="5" sap:label="AR Status" sap:creatable="false" sap:updatable="false" sap:value-list="standard"/>
+                <Property Name="materialcost" Type="Edm.Decimal" Precision="30" Scale="3" sap:unit="ReadOnlyCurrencyKey" sap:variable-scale="true" sap:label="Total Material Cost" sap:quickinfo="Total Project Cost" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="servicecost" Type="Edm.Decimal" Precision="30" Scale="3" sap:unit="ReadOnlyCurrencyKey" sap:variable-scale="true" sap:label="Total Service Cost" sap:quickinfo="Total Project Cost" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="ArStaus" Type="Edm.String" MaxLength="5" sap:text="StatusName" sap:label="AR Status" sap:creatable="false" sap:updatable="false" sap:value-list="standard"/>
                 <Property Name="ReadOnlyCurrencyKey" Type="Edm.String" MaxLength="5" sap:display-format="UpperCase" sap:label="Currency" sap:quickinfo="Object currency of the appropriation request" sap:creatable="false" sap:updatable="false" sap:semantics="currency-code"/>
+                <Property Name="StatusName" Type="Edm.String" MaxLength="30" sap:label="Status" sap:quickinfo="Object status"/>
+                <Property Name="Project" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:label="Project" sap:quickinfo="Character field of length 40" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="AssignedTo" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Assigned To" sap:quickinfo="Last changed by"/>
+                <Property Name="substitue" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Substitute" sap:quickinfo="Last changed by"/>
+                <Property Name="PersonResponsibleNumber" Type="Edm.String" MaxLength="8" sap:display-format="NonNegative" sap:field-control="PersonResponsibleNumber_fc" sap:label="Person Responsible" sap:quickinfo="Number of the Responsible Person (Project Manager)" sap:value-list="standard"/>
+                <Property Name="ApplicantNumber" Type="Edm.String" MaxLength="8" sap:display-format="NonNegative" sap:field-control="ApplicantNumber_fc" sap:label="Applicant Number" sap:quickinfo="Applicant number" sap:value-list="standard"/>
+                <Property Name="ProjectNature" Type="Edm.String" MaxLength="10" sap:field-control="ProjectNature_fc" sap:label="Project Nature" sap:value-list="fixed-values"/>
+                <Property Name="ActvTotal" Type="Edm.Int32" sap:label="Total Activities" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ActvCompleted" Type="Edm.Int32" sap:label="Completed" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ActvRemaining" Type="Edm.Int32" sap:label="Remaining" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ActvInProgress" Type="Edm.Int32" sap:label="In Progress" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ActvNotStarted" Type="Edm.Int32" sap:label="Not Started" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ActvOverdue" Type="Edm.Int32" sap:label="Overdue" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ActvProgress" Type="Edm.Int32" sap:label="Project Progress (%)" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="HasDraftEntity" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Has Draft" sap:creatable="false" sap:updatable="false"/>
                 <Property Name="DraftEntityCreationDateTime" Type="Edm.DateTimeOffset" Precision="7" sap:label="Draft Created On" sap:creatable="false" sap:updatable="false"/>
                 <Property Name="DraftEntityLastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7" sap:label="Draft Last Changed On" sap:creatable="false" sap:updatable="false"/>
@@ -436,26 +485,81 @@
                 <NavigationProperty Name="DraftAdministrativeData" Relationship="cds_zui_ps_appropriationreq.assoc_23C53F54A5C749BFE1A2B62A8FDF78D7" FromRole="FromRole_assoc_23C53F54A5C749BFE1A2B62A8FDF78D7" ToRole="ToRole_assoc_23C53F54A5C749BFE1A2B62A8FDF78D7"/>
                 <NavigationProperty Name="SiblingEntity" Relationship="cds_zui_ps_appropriationreq.assoc_596E83F5EFB2F07A811BFADCC1D91D9A" FromRole="FromRole_assoc_596E83F5EFB2F07A811BFADCC1D91D9A" ToRole="ToRole_assoc_596E83F5EFB2F07A811BFADCC1D91D9A"/>
                 <NavigationProperty Name="to_Approvals" Relationship="cds_zui_ps_appropriationreq.assoc_9568058F744F22316D66F945DD442E6C" FromRole="FromRole_assoc_9568058F744F22316D66F945DD442E6C" ToRole="ToRole_assoc_9568058F744F22316D66F945DD442E6C"/>
+                <NavigationProperty Name="to_ArActivities" Relationship="cds_zui_ps_appropriationreq.assoc_7CB48AB80E7ECB967AEE9337EBDE3DA5" FromRole="FromRole_assoc_7CB48AB80E7ECB967AEE9337EBDE3DA5" ToRole="ToRole_assoc_7CB48AB80E7ECB967AEE9337EBDE3DA5"/>
                 <NavigationProperty Name="to_ArMaterials" Relationship="cds_zui_ps_appropriationreq.assoc_2A1FD42212EBAC277E258ED05B893031" FromRole="FromRole_assoc_2A1FD42212EBAC277E258ED05B893031" ToRole="ToRole_assoc_2A1FD42212EBAC277E258ED05B893031"/>
                 <NavigationProperty Name="to_ArServices" Relationship="cds_zui_ps_appropriationreq.assoc_1273197FEB3FC7381B80CF853E3B9E8D" FromRole="FromRole_assoc_1273197FEB3FC7381B80CF853E3B9E8D" ToRole="ToRole_assoc_1273197FEB3FC7381B80CF853E3B9E8D"/>
+                <NavigationProperty Name="to_ProcessFlow" Relationship="cds_zui_ps_appropriationreq.assoc_F90CDB266F2F8A139366EC2903155DF4" FromRole="FromRole_assoc_F90CDB266F2F8A139366EC2903155DF4" ToRole="ToRole_assoc_F90CDB266F2F8A139366EC2903155DF4"/>
+            </EntityType>
+            <EntityType Name="ArActivitiesType" sap:label="Appropriation Request Activity Data" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ar_uuid"/>
+                    <PropertyRef Name="ArActvPos"/>
+                    <PropertyRef Name="IsActiveEntity"/>
+                </Key>
+                <Property Name="cancelActivity_ac" Type="Edm.Boolean" sap:label="Dyn. Action Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="completeActivity_ac" Type="Edm.Boolean" sap:label="Dyn. Action Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="startActivity_ac" Type="Edm.Boolean" sap:label="Dyn. Action Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="updateProgress_ac" Type="Edm.Boolean" sap:label="Dyn. Action Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ActivityCode_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Description_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="IsMilestone_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="IsNewActivity_fc" Type="Edm.Byte" sap:label="Dyn. Field Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Delete_mc" Type="Edm.Boolean" sap:label="Dyn. Method Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Update_mc" Type="Edm.Boolean" sap:label="Dyn. Method Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ar_uuid" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:quickinfo="Global Unique ID for table" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="ArActvPos" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:quickinfo="Global Unique ID for table"/>
+                <Property Name="ActivityCode" Type="Edm.String" MaxLength="10" sap:display-format="UpperCase" sap:field-control="ActivityCode_fc" sap:label="Activity" sap:quickinfo="Activity Code" sap:value-list="standard"/>
+                <Property Name="Description" Type="Edm.String" MaxLength="60" sap:field-control="Description_fc" sap:label="Activity Description"/>
+                <Property Name="ActivityOwner" Type="Edm.String" MaxLength="40" sap:label="Owner" sap:quickinfo="Activity Owner"/>
+                <Property Name="IsMilestone" Type="Edm.Boolean" sap:display-format="UpperCase" sap:field-control="IsMilestone_fc" sap:label="Milestone"/>
+                <Property Name="WorkCenter" Type="Edm.String" MaxLength="8" sap:display-format="UpperCase" sap:label="Department" sap:quickinfo="Work Center" sap:value-list="standard"/>
+                <Property Name="SortOrder" Type="Edm.String" MaxLength="4" sap:display-format="NonNegative" sap:label="Sort Order" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="PlanStart" Type="Edm.DateTimeOffset" Precision="0" sap:label="Plan Start"/>
+                <Property Name="DurationDays" Type="Edm.String" MaxLength="3" sap:display-format="NonNegative" sap:label="Duration (Days)"/>
+                <Property Name="PlanFinish" Type="Edm.DateTimeOffset" Precision="0" sap:label="Plan Finish"/>
+                <Property Name="Status" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:text="StatusText" sap:label="Status" sap:quickinfo="Activity Status" sap:creatable="false" sap:updatable="false" sap:value-list="fixed-values"/>
+                <Property Name="StatusText" Type="Edm.String" MaxLength="60" sap:label="Short Description" sap:quickinfo="Short Text for Fixed Values" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="PercentComplete" Type="Edm.Byte" sap:label="% Complete" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="ActualStart" Type="Edm.DateTimeOffset" Precision="0" sap:label="Actual Start" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="ActualFinish" Type="Edm.DateTimeOffset" Precision="0" sap:label="Actual Finish" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="ExpectedFinish" Type="Edm.DateTimeOffset" Precision="0" sap:label="Expected Finish" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Remarks" Type="Edm.String" MaxLength="255" sap:label="Remarks" sap:quickinfo="Activity Remarks" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="IsNewActivity" Type="Edm.Boolean" sap:display-format="UpperCase" sap:field-control="IsNewActivity_fc" sap:label="New Activity" sap:quickinfo="New Activity (created from AR)"/>
+                <Property Name="IsOverdue" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Truth Value" sap:quickinfo="Truth Value: True/False" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="StatusCriticality" Type="Edm.Byte" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="RequestNature" Type="Edm.String" MaxLength="20" sap:display-format="UpperCase" sap:label="Request Nature" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Plant" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Plant" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="CreatedBy" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Created By" sap:quickinfo="Created By User" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="CreatedAt" Type="Edm.DateTimeOffset" Precision="7" sap:label="Created On" sap:quickinfo="Creation Date Time" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="ChangedBy" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Changed By" sap:quickinfo="Last Changed By User" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="ChangedAt" Type="Edm.DateTimeOffset" Precision="7" sap:label="Changed On" sap:quickinfo="Last Change Date Time" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="HasDraftEntity" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Has Draft" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="DraftEntityCreationDateTime" Type="Edm.DateTimeOffset" Precision="7" sap:label="Draft Created On" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="DraftEntityLastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7" sap:label="Draft Last Changed On" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="HasActiveEntity" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Has active" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" sap:display-format="UpperCase" sap:label="Is active" sap:creatable="false" sap:updatable="false"/>
+                <NavigationProperty Name="to_Parent" Relationship="cds_zui_ps_appropriationreq.assoc_7CB48AB80E7ECB967AEE9337EBDE3DA5" FromRole="ToRole_assoc_7CB48AB80E7ECB967AEE9337EBDE3DA5" ToRole="FromRole_assoc_7CB48AB80E7ECB967AEE9337EBDE3DA5"/>
+                <NavigationProperty Name="DraftAdministrativeData" Relationship="cds_zui_ps_appropriationreq.assoc_070F1024522E96871E6237EEEB70E9B5" FromRole="FromRole_assoc_070F1024522E96871E6237EEEB70E9B5" ToRole="ToRole_assoc_070F1024522E96871E6237EEEB70E9B5"/>
+                <NavigationProperty Name="SiblingEntity" Relationship="cds_zui_ps_appropriationreq.assoc_777CAB9A5422855C3D30DBC2692D1E1C" FromRole="FromRole_assoc_777CAB9A5422855C3D30DBC2692D1E1C" ToRole="ToRole_assoc_777CAB9A5422855C3D30DBC2692D1E1C"/>
             </EntityType>
             <EntityType Name="ArMaterialsType" sap:label="Consumption View For ZR_PS_ARMaterials" sap:content-version="1">
                 <Key>
-                    <PropertyRef Name="Ar_uuid"/>
+                    <PropertyRef Name="ar_uuid"/>
                     <PropertyRef Name="ArMatPos"/>
                     <PropertyRef Name="IsActiveEntity"/>
                 </Key>
                 <Property Name="Delete_mc" Type="Edm.Boolean" sap:label="Dyn. Method Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="Update_mc" Type="Edm.Boolean" sap:label="Dyn. Method Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
-                <Property Name="Ar_uuid" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:quickinfo="Global Unique ID for table" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="ar_uuid" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:quickinfo="Global Unique ID for table" sap:creatable="false" sap:updatable="false"/>
                 <Property Name="ArMatPos" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:quickinfo="Global Unique ID for table"/>
                 <Property Name="Material" Type="Edm.String" MaxLength="18" sap:display-format="UpperCase" sap:label="Material" sap:quickinfo="Material Number" sap:value-list="standard"/>
                 <Property Name="MaterialDescription" Type="Edm.String" MaxLength="40" sap:label="Material Description"/>
                 <Property Name="MateriaUOM" Type="Edm.String" MaxLength="3" sap:label="Internal UoM" sap:quickinfo="Unit of Measurement" sap:value-list="standard" sap:semantics="unit-of-measure"/>
                 <Property Name="Quantity" Type="Edm.Decimal" Precision="13" Scale="3" sap:unit="MateriaUOM" sap:label="Target Quantity"/>
-                <Property Name="UnitPrice" Type="Edm.Decimal" Precision="11" Scale="3" sap:unit="Currency" sap:variable-scale="true" sap:label="Amount" sap:quickinfo="Condition Amount or Percentage"/>
+                <Property Name="UnitPrice" Type="Edm.Decimal" Precision="30" Scale="3" sap:unit="Currency" sap:variable-scale="true" sap:label="Total Gross Amount"/>
                 <Property Name="Currency" Type="Edm.String" MaxLength="5" sap:display-format="UpperCase" sap:label="Currency" sap:quickinfo="Currency Key" sap:value-list="standard" sap:semantics="currency-code"/>
-                <Property Name="Totalprice" Type="Edm.Decimal" Precision="11" Scale="3" sap:unit="Currency" sap:variable-scale="true" sap:label="Total Price" sap:quickinfo="Net Price" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Totalprice" Type="Edm.Decimal" Precision="30" Scale="3" sap:unit="Currency" sap:variable-scale="true" sap:label="Total Price" sap:quickinfo="Total Gross Amount" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="WorkCenter" Type="Edm.String" MaxLength="8" sap:display-format="UpperCase" sap:label="Department" sap:quickinfo="Work Center" sap:value-list="standard"/>
                 <Property Name="HasDraftEntity" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Has Draft" sap:creatable="false" sap:updatable="false"/>
                 <Property Name="DraftEntityCreationDateTime" Type="Edm.DateTimeOffset" Precision="7" sap:label="Draft Created On" sap:creatable="false" sap:updatable="false"/>
                 <Property Name="DraftEntityLastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7" sap:label="Draft Last Changed On" sap:creatable="false" sap:updatable="false"/>
@@ -467,21 +571,23 @@
             </EntityType>
             <EntityType Name="ArServicesType" sap:label="Appropriation Request Service Data" sap:content-version="1">
                 <Key>
-                    <PropertyRef Name="Ar_uuid"/>
+                    <PropertyRef Name="ar_uuid"/>
                     <PropertyRef Name="ArSerPos"/>
                     <PropertyRef Name="IsActiveEntity"/>
                 </Key>
                 <Property Name="Delete_mc" Type="Edm.Boolean" sap:label="Dyn. Method Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="Update_mc" Type="Edm.Boolean" sap:label="Dyn. Method Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
-                <Property Name="Ar_uuid" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:quickinfo="Global Unique ID for table" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="ar_uuid" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:quickinfo="Global Unique ID for table" sap:creatable="false" sap:updatable="false"/>
                 <Property Name="ArSerPos" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:quickinfo="Global Unique ID for table"/>
                 <Property Name="ServiceNumber" Type="Edm.String" MaxLength="18" sap:display-format="UpperCase" sap:label="Service" sap:quickinfo="Activity Number" sap:value-list="standard"/>
                 <Property Name="ServiceDescription" Type="Edm.String" MaxLength="40" sap:label="Service Description" sap:quickinfo="Service Short Text"/>
                 <Property Name="MateriaUOM" Type="Edm.String" MaxLength="3" sap:label="Internal UoM" sap:quickinfo="Unit of Measurement" sap:value-list="standard" sap:semantics="unit-of-measure"/>
                 <Property Name="Quantity" Type="Edm.Decimal" Precision="13" Scale="3" sap:unit="MateriaUOM" sap:label="Target Quantity"/>
-                <Property Name="UnitPrice" Type="Edm.Decimal" Precision="11" Scale="3" sap:unit="Currency" sap:variable-scale="true" sap:label="Amount" sap:quickinfo="Condition Amount or Percentage"/>
+                <Property Name="UnitPrice" Type="Edm.Decimal" Precision="30" Scale="3" sap:unit="Currency" sap:variable-scale="true" sap:label="Total Gross Amount"/>
                 <Property Name="Currency" Type="Edm.String" MaxLength="5" sap:display-format="UpperCase" sap:label="Currency" sap:quickinfo="Currency Key" sap:value-list="standard" sap:semantics="currency-code"/>
-                <Property Name="Totalprice" Type="Edm.Decimal" Precision="11" Scale="3" sap:unit="Currency" sap:variable-scale="true" sap:label="Total Price" sap:quickinfo="Net Price" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Totalprice" Type="Edm.Decimal" Precision="30" Scale="3" sap:unit="Currency" sap:variable-scale="true" sap:label="Total Price" sap:quickinfo="Total Gross Amount" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="WorkCenter" Type="Edm.String" MaxLength="8" sap:display-format="UpperCase" sap:label="Department" sap:quickinfo="Work Center" sap:value-list="standard"/>
+                <Property Name="ServiceGroup" Type="Edm.String" MaxLength="3" sap:creatable="false" sap:updatable="false"/>
                 <Property Name="HasDraftEntity" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Has Draft" sap:creatable="false" sap:updatable="false"/>
                 <Property Name="DraftEntityCreationDateTime" Type="Edm.DateTimeOffset" Precision="7" sap:label="Draft Created On" sap:creatable="false" sap:updatable="false"/>
                 <Property Name="DraftEntityLastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7" sap:label="Draft Last Changed On" sap:creatable="false" sap:updatable="false"/>
@@ -586,12 +692,12 @@
                 <Property Name="Expectedsavannum" Type="Edm.Decimal" Precision="11" Scale="3" sap:unit="ArObjectCurrent" sap:variable-scale="true" sap:label="Savings Per Annum" sap:quickinfo="Expected Saving Per Annum"/>
                 <Property Name="Expectedstartdate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Expected Date Of Commencement" sap:quickinfo="Expected Start Date"/>
                 <Property Name="Expectedstartend" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Expected Date Of Completion" sap:quickinfo="Expected End Date"/>
-                <Property Name="Laborcharge" Type="Edm.Decimal" Precision="17" Scale="3" sap:unit="ArObjectCurrent" sap:variable-scale="true" sap:label="Labour Charge"/>
-                <Property Name="Contingency" Type="Edm.Decimal" Precision="17" Scale="3" sap:unit="ArObjectCurrent" sap:variable-scale="true" sap:label="Contingency"/>
-                <Property Name="totalprojectcost" Type="Edm.Decimal" Precision="17" Scale="3" sap:unit="ArObjectCurrent" sap:variable-scale="true" sap:label="Proposed Cost Of Project" sap:quickinfo="Total Project Cost"/>
-                <Property Name="approveprojectcost" Type="Edm.Decimal" Precision="17" Scale="3" sap:unit="ArObjectCurrent" sap:variable-scale="true" sap:label="Approved Cost Of Project" sap:quickinfo="Approved Project Cost"/>
-                <Property Name="materialcost" Type="Edm.Decimal" Precision="17" Scale="3" sap:unit="ArObjectCurrent" sap:variable-scale="true" sap:label="Total Material Cost" sap:quickinfo="Total Project Cost"/>
-                <Property Name="servicecost" Type="Edm.Decimal" Precision="17" Scale="3" sap:unit="ArObjectCurrent" sap:variable-scale="true" sap:label="Total Service Cost" sap:quickinfo="Total Project Cost"/>
+                <Property Name="Laborcharge" Type="Edm.Decimal" Precision="30" Scale="3" sap:unit="ArObjectCurrent" sap:variable-scale="true" sap:label="Labour Charge"/>
+                <Property Name="Contingency" Type="Edm.Decimal" Precision="30" Scale="3" sap:unit="ArObjectCurrent" sap:variable-scale="true" sap:label="Contingency"/>
+                <Property Name="totalprojectcost" Type="Edm.Decimal" Precision="30" Scale="3" sap:unit="ArObjectCurrent" sap:variable-scale="true" sap:label="Proposed Cost Of Project" sap:quickinfo="Total Project Cost"/>
+                <Property Name="approveprojectcost" Type="Edm.Decimal" Precision="30" Scale="3" sap:unit="ArObjectCurrent" sap:variable-scale="true" sap:label="Approved Cost Of Project" sap:quickinfo="Approved Project Cost"/>
+                <Property Name="materialcost" Type="Edm.Decimal" Precision="30" Scale="3" sap:unit="ArObjectCurrent" sap:variable-scale="true" sap:label="Total Material Cost" sap:quickinfo="Total Project Cost"/>
+                <Property Name="servicecost" Type="Edm.Decimal" Precision="30" Scale="3" sap:unit="ArObjectCurrent" sap:variable-scale="true" sap:label="Total Service Cost" sap:quickinfo="Total Project Cost"/>
                 <Property Name="AR_Longtext" Type="Edm.String" MaxLength="255" sap:label="Job Details" sap:quickinfo="AR Long Text" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="ZJobnature" Type="Edm.String" MaxLength="40" sap:display-format="UpperCase" sap:label="Nature Of Job" sap:value-list="fixed-values"/>
                 <Property Name="ZContractorcivil" Type="Edm.String" MaxLength="50" sap:label="Contractor Name Civil" sap:quickinfo="Contractor Name" sap:value-list="standard"/>
@@ -601,22 +707,80 @@
                 <Property Name="PersonResponsible" Type="Edm.String" MaxLength="12" sap:label="Person Responsible" sap:value-list="standard"/>
                 <Property Name="AssetEquipment" Type="Edm.String" MaxLength="18" sap:display-format="UpperCase" sap:label="Equipment" sap:quickinfo="Equipment Number" sap:value-list="standard"/>
                 <Property Name="lastchangeddatetime" Type="Edm.DateTimeOffset" Precision="0" sap:label="Time Stamp" sap:quickinfo="UTC Time Stamp in Short Form (YYYYMMDDhhmmss)"/>
+                <Property Name="CMOApprover" Type="Edm.String" MaxLength="100" sap:display-format="UpperCase" sap:label="CMO Approver" sap:quickinfo="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CMOApprovedAt" Type="Edm.DateTimeOffset" Precision="0" sap:label="CMO Approved At" sap:quickinfo="UTC Time Stamp in Short Form (YYYYMMDDhhmmss)" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CMOApproverTime" Type="Edm.String" MaxLength="100" sap:display-format="UpperCase" sap:label="CMO Approver TAT" sap:quickinfo="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TAXApprover" Type="Edm.String" MaxLength="100" sap:display-format="UpperCase" sap:label="TAX Approver" sap:quickinfo="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TAXApprovedAt" Type="Edm.DateTimeOffset" Precision="0" sap:label="TAX Approved At" sap:quickinfo="UTC Time Stamp in Short Form (YYYYMMDDhhmmss)" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="TAXApproverTime" Type="Edm.String" MaxLength="100" sap:display-format="UpperCase" sap:label="TAX Approver TAT" sap:quickinfo="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SHApprover" Type="Edm.String" MaxLength="100" sap:display-format="UpperCase" sap:label="SH Approver" sap:quickinfo="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SHApprovedAt" Type="Edm.DateTimeOffset" Precision="0" sap:label="SH Approved At" sap:quickinfo="UTC Time Stamp in Short Form (YYYYMMDDhhmmss)" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="SHApproverTime" Type="Edm.String" MaxLength="100" sap:display-format="UpperCase" sap:label="SH Approver TAT" sap:quickinfo="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PHApprover" Type="Edm.String" MaxLength="100" sap:display-format="UpperCase" sap:label="PH Approver" sap:quickinfo="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PH2ApprovedAt" Type="Edm.DateTimeOffset" Precision="0" sap:label="PH Approved At" sap:quickinfo="UTC Time Stamp in Short Form (YYYYMMDDhhmmss)" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="PHApproverTime" Type="Edm.String" MaxLength="100" sap:display-format="UpperCase" sap:label="PH Approver TAT" sap:quickinfo="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="costingApprover" Type="Edm.String" MaxLength="100" sap:display-format="UpperCase" sap:label="Costing Approver" sap:quickinfo="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="costingApprovedAt" Type="Edm.DateTimeOffset" Precision="0" sap:label="Costing Approved At" sap:quickinfo="UTC Time Stamp in Short Form (YYYYMMDDhhmmss)" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="CSApproverTime" Type="Edm.String" MaxLength="100" sap:display-format="UpperCase" sap:label="Costing Approver TAT" sap:quickinfo="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MDApprover" Type="Edm.String" MaxLength="100" sap:display-format="UpperCase" sap:label="MD Approver" sap:quickinfo="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MDApprovedAt" Type="Edm.DateTimeOffset" Precision="0" sap:label="MD Approved At" sap:quickinfo="UTC Time Stamp in Short Form (YYYYMMDDhhmmss)" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="MDApproverTime" Type="Edm.String" MaxLength="100" sap:display-format="UpperCase" sap:label="MD Approver TAT" sap:quickinfo="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HODApprover" Type="Edm.String" MaxLength="100" sap:display-format="UpperCase" sap:label="HOD Approver" sap:quickinfo="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HODApprovedAt" Type="Edm.DateTimeOffset" Precision="0" sap:label="HOD Approved At" sap:quickinfo="UTC Time Stamp in Short Form (YYYYMMDDhhmmss)" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="HODApproverTime" Type="Edm.String" MaxLength="100" sap:display-format="UpperCase" sap:label="HOD Approver TAT" sap:quickinfo="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FHQApprover" Type="Edm.String" MaxLength="100" sap:display-format="UpperCase" sap:label="FHQ Approver" sap:quickinfo="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FHQApprovedAt" Type="Edm.DateTimeOffset" Precision="0" sap:label="FHQ Approved At" sap:quickinfo="UTC Time Stamp in Short Form (YYYYMMDDhhmmss)" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FHQApproverTime" Type="Edm.String" MaxLength="100" sap:display-format="UpperCase" sap:label="FHQ Approver TAT" sap:quickinfo="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FHPApprover" Type="Edm.String" MaxLength="100" sap:display-format="UpperCase" sap:label="FHP Approver" sap:quickinfo="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FHPApprovedAt" Type="Edm.DateTimeOffset" Precision="0" sap:label="FHP Approved At" sap:quickinfo="UTC Time Stamp in Short Form (YYYYMMDDhhmmss)" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="FHPApproverTime" Type="Edm.String" MaxLength="100" sap:display-format="UpperCase" sap:label="FHP Approver TAT" sap:quickinfo="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="COMMApprover" Type="Edm.String" MaxLength="100" sap:display-format="UpperCase" sap:label="Committee Approver" sap:quickinfo="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="COMMApprovedAt" Type="Edm.DateTimeOffset" Precision="0" sap:label="Commitee Approved At" sap:quickinfo="UTC Time Stamp in Short Form (YYYYMMDDhhmmss)" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="COMMApproverTime" Type="Edm.String" MaxLength="100" sap:display-format="UpperCase" sap:label="Committee Approver TAT" sap:quickinfo="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="UHApprover" Type="Edm.String" MaxLength="100" sap:display-format="UpperCase" sap:label="Unit Head Approver" sap:quickinfo="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="UHApprovedAt" Type="Edm.DateTimeOffset" Precision="0" sap:label="Unit Head Approved At" sap:quickinfo="UTC Time Stamp in Short Form (YYYYMMDDhhmmss)" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="UHApproverTime" Type="Edm.String" MaxLength="100" sap:display-format="UpperCase" sap:label="Unit Head Approver TAT" sap:quickinfo="Character 100" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="ArStaus" Type="Edm.String" MaxLength="5" sap:text="StatusName"/>
+                <Property Name="StatusName" Type="Edm.String" MaxLength="30" sap:label="Status" sap:quickinfo="Object status"/>
                 <NavigationProperty Name="to_ArMaterialsappr" Relationship="cds_zui_ps_appropriationreq.assoc_2F1006215CE2002181B083199B943250" FromRole="FromRole_assoc_2F1006215CE2002181B083199B943250" ToRole="ToRole_assoc_2F1006215CE2002181B083199B943250"/>
                 <NavigationProperty Name="to_ArServicesappr" Relationship="cds_zui_ps_appropriationreq.assoc_D83E42406FD5F44821702B92D8D7B896" FromRole="FromRole_assoc_D83E42406FD5F44821702B92D8D7B896" ToRole="ToRole_assoc_D83E42406FD5F44821702B92D8D7B896"/>
             </EntityType>
             <EntityType Name="CommentsType" sap:label="Project of ZR_PS_AR_COMMENTS" sap:content-version="1">
                 <Key>
-                    <PropertyRef Name="ArUuid"/>
-                    <PropertyRef Name="Createdat"/>
-                    <PropertyRef Name="Createdon"/>
+                    <PropertyRef Name="uuid"/>
                 </Key>
                 <Property Name="Delete_mc" Type="Edm.Boolean" sap:label="Dyn. Method Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
                 <Property Name="Update_mc" Type="Edm.Boolean" sap:label="Dyn. Method Control" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
-                <Property Name="ArUuid" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:quickinfo="Global Unique ID for table"/>
-                <Property Name="Createdat" Type="Edm.DateTime" Nullable="false" Precision="0" sap:display-format="Date" sap:label="Date" sap:quickinfo="Field of type DATS"/>
-                <Property Name="Createdon" Type="Edm.Time" Nullable="false" Precision="0" sap:label="Field of type TIMS" sap:heading=""/>
+                <Property Name="uuid" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:quickinfo="Global Unique ID for table" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="ArUuid" Type="Edm.Guid" sap:label="UUID" sap:quickinfo="Global Unique ID for table"/>
+                <Property Name="Createdat" Type="Edm.DateTimeOffset" Precision="0" sap:label="Time Stamp" sap:quickinfo="UTC Time Stamp in Short Form (YYYYMMDDhhmmss)"/>
                 <Property Name="Createdby" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Last changed by"/>
-                <Property Name="Comments" Type="Edm.String" MaxLength="255" sap:display-format="UpperCase" sap:label="Char255"/>
+                <Property Name="CreatedByName" Type="Edm.String" MaxLength="80" sap:label="Description" sap:quickinfo="User Description"/>
+                <Property Name="Comments" Type="Edm.String" MaxLength="1000" sap:label="Comments"/>
+                <Property Name="ActionFlag" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Indicator" sap:quickinfo="General Flag"/>
+            </EntityType>
+            <EntityType Name="ARProcessFlowType" sap:label="AR Process Flow lanes (consumption)" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ar_uuid"/>
+                    <PropertyRef Name="LanePosition"/>
+                </Key>
+                <Property Name="ar_uuid" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:quickinfo="Global Unique ID for table"/>
+                <Property Name="LanePosition" Type="Edm.Int32" Nullable="false"/>
+                <Property Name="StepType" Type="Edm.String" MaxLength="10"/>
+                <Property Name="RoleId" Type="Edm.String" MaxLength="4" sap:label="Role ID"/>
+                <Property Name="LaneText" Type="Edm.String" MaxLength="60"/>
+                <Property Name="IconSrc" Type="Edm.String" MaxLength="40"/>
+                <Property Name="LaneState" Type="Edm.String" MaxLength="15"/>
+                <Property Name="AssignedTo" Type="Edm.String" MaxLength="12"/>
+                <Property Name="AssignedToName" Type="Edm.String" MaxLength="80"/>
+                <Property Name="AssigneeCount" Type="Edm.Int32"/>
+                <Property Name="ActedBy" Type="Edm.String" MaxLength="12"/>
+                <Property Name="ActedByName" Type="Edm.String" MaxLength="80"/>
+                <Property Name="SentDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Date" sap:quickinfo="Creation date of the change document"/>
+                <Property Name="SentTime" Type="Edm.Time" Precision="0" sap:label="Time" sap:quickinfo="Time changed"/>
+                <Property Name="ActedDate" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="Date" sap:quickinfo="Creation date of the change document"/>
+                <Property Name="ActedTime" Type="Edm.Time" Precision="0" sap:label="Time" sap:quickinfo="Time changed"/>
+                <Property Name="ProjectId" Type="Edm.String" MaxLength="24"/>
             </EntityType>
             <EntityType Name="ZI_AR_MAT_SERV_APR_TSKType" sap:label="Material Services for approval task" sap:content-version="1">
                 <Key>
@@ -629,9 +793,9 @@
                 <Property Name="MaterialDescription" Type="Edm.String" MaxLength="40" sap:label="Material Description"/>
                 <Property Name="MateriaUOM" Type="Edm.String" MaxLength="3" sap:label="Internal UoM" sap:quickinfo="Unit of Measurement" sap:value-list="standard" sap:semantics="unit-of-measure"/>
                 <Property Name="Quantity" Type="Edm.Decimal" Precision="13" Scale="3" sap:unit="MateriaUOM" sap:label="Target Quantity"/>
-                <Property Name="UnitPrice" Type="Edm.Decimal" Precision="11" Scale="3" sap:unit="Currency" sap:variable-scale="true" sap:label="Amount" sap:quickinfo="Condition Amount or Percentage"/>
+                <Property Name="UnitPrice" Type="Edm.Decimal" Precision="30" Scale="3" sap:unit="Currency" sap:variable-scale="true" sap:label="Total Gross Amount"/>
                 <Property Name="Currency" Type="Edm.String" MaxLength="5" sap:display-format="UpperCase" sap:label="Currency" sap:quickinfo="Currency Key" sap:value-list="standard" sap:semantics="currency-code"/>
-                <Property Name="Totalprice" Type="Edm.Decimal" Precision="11" Scale="3" sap:unit="Currency" sap:variable-scale="true" sap:label="Total Price" sap:quickinfo="Net Price"/>
+                <Property Name="Totalprice" Type="Edm.Decimal" Precision="30" Scale="3" sap:unit="Currency" sap:variable-scale="true" sap:label="Total Price" sap:quickinfo="Total Gross Amount"/>
             </EntityType>
             <EntityType Name="ZI_AR_SERV_APR_TSKType" sap:label="Service approval task" sap:content-version="1">
                 <Key>
@@ -644,9 +808,19 @@
                 <Property Name="Description" Type="Edm.String" MaxLength="40" sap:label="Service Description" sap:quickinfo="Service Short Text"/>
                 <Property Name="MateriaUOM" Type="Edm.String" MaxLength="3" sap:label="Internal UoM" sap:quickinfo="Unit of Measurement" sap:value-list="standard" sap:semantics="unit-of-measure"/>
                 <Property Name="Quantity" Type="Edm.Decimal" Precision="13" Scale="3" sap:unit="MateriaUOM" sap:label="Target Quantity"/>
-                <Property Name="UnitPrice" Type="Edm.Decimal" Precision="11" Scale="3" sap:unit="Currency" sap:variable-scale="true" sap:label="Amount" sap:quickinfo="Condition Amount or Percentage"/>
+                <Property Name="UnitPrice" Type="Edm.Decimal" Precision="30" Scale="3" sap:unit="Currency" sap:variable-scale="true" sap:label="Total Gross Amount"/>
                 <Property Name="Currency" Type="Edm.String" MaxLength="5" sap:display-format="UpperCase" sap:label="Currency" sap:quickinfo="Currency Key" sap:value-list="standard" sap:semantics="currency-code"/>
-                <Property Name="Totalprice" Type="Edm.Decimal" Precision="11" Scale="3" sap:unit="Currency" sap:variable-scale="true" sap:label="Total Price" sap:quickinfo="Net Price"/>
+                <Property Name="Totalprice" Type="Edm.Decimal" Precision="30" Scale="3" sap:unit="Currency" sap:variable-scale="true" sap:label="Total Price" sap:quickinfo="Total Gross Amount"/>
+            </EntityType>
+            <EntityType Name="ZI_Asset_vhType" sap:label="Asset Value help" sap:value-list="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="CompanyCode"/>
+                    <PropertyRef Name="MainAssetNumber"/>
+                </Key>
+                <Property Name="CompanyCode" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Company Code"/>
+                <Property Name="MainAssetNumber" Type="Edm.String" Nullable="false" MaxLength="12" sap:display-format="UpperCase" sap:text="AssetName" sap:label="Asset" sap:quickinfo="Main Asset Number"/>
+                <Property Name="AssetClass" Type="Edm.String" MaxLength="8" sap:display-format="UpperCase" sap:label="Asset Class"/>
+                <Property Name="AssetName" Type="Edm.String" MaxLength="50" sap:label="Description" sap:quickinfo="Asset Description"/>
             </EntityType>
             <EntityType Name="ZI_EQUIPMENT_VHType" sap:label="Equipment VH for Capex" sap:value-list="true" sap:content-version="1">
                 <Key>
@@ -661,6 +835,21 @@
                 </Key>
                 <Property Name="InvestementReason" Type="Edm.String" Nullable="false" MaxLength="2" sap:display-format="UpperCase" sap:text="Description" sap:label="Investment Reason" sap:quickinfo="Reason for Investment"/>
                 <Property Name="Description" Type="Edm.String" MaxLength="50" sap:label="Name"/>
+            </EntityType>
+            <EntityType Name="ZI_OPS6_USERS_VHType" sap:label="OPS6 Users VH" sap:value-list="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Vernr"/>
+                </Key>
+                <Property Name="Vernr" Type="Edm.String" Nullable="false" MaxLength="8" sap:display-format="NonNegative" sap:text="Verna" sap:label="No. of Person Resp." sap:quickinfo="Number of the Responsible Person (Project Manager)"/>
+                <Property Name="Verna" Type="Edm.String" MaxLength="25" sap:label="Name of Person Resp." sap:quickinfo="Name of responsible person (Project manager)"/>
+                <Property Name="SUsrnam" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="User Name" sap:quickinfo="SAPoffice user name"/>
+            </EntityType>
+            <EntityType Name="ZI_OPS7_USERS_VHType" sap:label="OPS7 User VH" sap:value-list="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Astnr"/>
+                </Key>
+                <Property Name="Astnr" Type="Edm.String" Nullable="false" MaxLength="8" sap:display-format="NonNegative" sap:text="Astna" sap:label="Applicant no." sap:quickinfo="Applicant number"/>
+                <Property Name="Astna" Type="Edm.String" MaxLength="25" sap:label="Applicant"/>
             </EntityType>
             <EntityType Name="ZI_PlantSection_VHType" sap:label="Value Help for plant section" sap:value-list="true" sap:content-version="1">
                 <Key>
@@ -677,6 +866,7 @@
                 </Key>
                 <Property Name="PriorityCode" Type="Edm.String" Nullable="false" MaxLength="1" sap:display-format="UpperCase" sap:text="PriorityCodeName" sap:label="Priority"/>
                 <Property Name="PriorityCodeName" Type="Edm.String" MaxLength="40" sap:label="Description" sap:quickinfo="Priority description"/>
+                <Property Name="reqNat" Type="Edm.String" MaxLength="255" sap:label="Field Value" sap:quickinfo="Selection Variants: Field Content (LOW/HIGH)"/>
             </EntityType>
             <EntityType Name="ZI_ProjectProfileVHType" sap:label="Project Profile Value Help" sap:value-list="true" sap:content-version="1">
                 <Key>
@@ -685,12 +875,42 @@
                 <Property Name="ProjectProfile" Type="Edm.String" Nullable="false" MaxLength="7" sap:display-format="UpperCase" sap:text="ProjectProfileText" sap:label="Project Profile"/>
                 <Property Name="ProjectProfileText" Type="Edm.String" MaxLength="40" sap:label="Description" sap:quickinfo="Text for Profile"/>
             </EntityType>
+            <EntityType Name="ZI_PROJECT_NATURE_VHType" sap:label="Project Nature Value help" sap:value-list="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ProjectNature"/>
+                </Key>
+                <Property Name="ProjectNature" Type="Edm.String" Nullable="false" MaxLength="10" sap:label="Project Nature"/>
+            </EntityType>
+            <EntityType Name="ZI_PS_Activity_VHType" sap:label="AR Activity Value Help" sap:value-list="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ActivityCode"/>
+                    <PropertyRef Name="RequestNature"/>
+                    <PropertyRef Name="Plant"/>
+                </Key>
+                <Property Name="ActivityCode" Type="Edm.String" Nullable="false" MaxLength="10" sap:display-format="UpperCase" sap:text="Description" sap:label="Activity Code"/>
+                <Property Name="RequestNature" Type="Edm.String" Nullable="false" MaxLength="20" sap:display-format="UpperCase" sap:label="Request Nature"/>
+                <Property Name="Plant" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:label="Plant"/>
+                <Property Name="Description" Type="Edm.String" MaxLength="60" sap:label="Activity Description"/>
+                <Property Name="ActivityOwner" Type="Edm.String" MaxLength="40" sap:label="Activity Owner"/>
+                <Property Name="IsMilestone" Type="Edm.Boolean" sap:display-format="UpperCase" sap:label="Milestone"/>
+                <Property Name="WorkCenter" Type="Edm.String" MaxLength="8" sap:display-format="UpperCase" sap:label="Work Center"/>
+                <Property Name="StandardDuration" Type="Edm.String" MaxLength="3" sap:display-format="NonNegative" sap:label="Duration (Days)"/>
+                <Property Name="SortOrder" Type="Edm.String" MaxLength="4" sap:display-format="NonNegative" sap:label="Sort Order"/>
+            </EntityType>
+            <EntityType Name="ZI_PS_ActvStatus_VHType" sap:label="Activity Status Value Help" sap:value-list="true" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Status"/>
+                </Key>
+                <Property Name="Status" Type="Edm.String" Nullable="false" MaxLength="2" sap:display-format="UpperCase" sap:text="StatusText" sap:label="Activity Status"/>
+                <Property Name="StatusText" Type="Edm.String" MaxLength="60" sap:label="Status" sap:quickinfo="Short Text for Fixed Values"/>
+            </EntityType>
             <EntityType Name="ZI_PS_Businessarea_VHType" sap:label="Business area VH" sap:value-list="true" sap:content-version="1">
                 <Key>
                     <PropertyRef Name="BusinessArea"/>
                 </Key>
                 <Property Name="BusinessArea" Type="Edm.String" Nullable="false" MaxLength="4" sap:display-format="UpperCase" sap:text="Description" sap:label="Business Area"/>
                 <Property Name="Description" Type="Edm.String" MaxLength="30" sap:label="Business area" sap:quickinfo="Business area description"/>
+                <Property Name="Plant" Type="Edm.String" MaxLength="4" sap:display-format="UpperCase" sap:label="Plant"/>
             </EntityType>
             <EntityType Name="ZI_ps_company_vhType" sap:label="Company Value Help" sap:value-list="true" sap:content-version="1">
                 <Key>
@@ -719,13 +939,17 @@
                 <Key>
                     <PropertyRef Name="RequestNature"/>
                 </Key>
-                <Property Name="RequestNature" Type="Edm.String" Nullable="false" MaxLength="255" sap:label="Field Value" sap:quickinfo="Selection Variants: Field Content (LOW/HIGH)"/>
+                <Property Name="RequestNature" Type="Edm.String" Nullable="false" MaxLength="255" sap:text="RequestNatureName" sap:label="Field Value" sap:quickinfo="Selection Variants: Field Content (LOW/HIGH)"/>
+                <Property Name="RequestNatureName" Type="Edm.String" MaxLength="255" sap:label="Field Value" sap:quickinfo="Selection Variants: Field Content (LOW/HIGH)"/>
             </EntityType>
             <EntityType Name="ZI_ServicesVHType" sap:label="Service Value Help" sap:value-list="true" sap:content-version="1">
                 <Key>
                     <PropertyRef Name="ServiceNumber"/>
+                    <PropertyRef Name="ServiceGroup"/>
                 </Key>
                 <Property Name="ServiceNumber" Type="Edm.String" Nullable="false" MaxLength="18" sap:display-format="UpperCase" sap:label="Activity number" sap:quickinfo="Activity Number"/>
+                <Property Name="ServiceGroup" Type="Edm.String" Nullable="false" MaxLength="3" sap:label="Service Group"/>
+                <Property Name="BaseUOM" Type="Edm.String" MaxLength="3" sap:label="Base Unit of Measure" sap:semantics="unit-of-measure"/>
                 <Property Name="ServiceText" Type="Edm.String" MaxLength="40" sap:label="Service Short Text"/>
             </EntityType>
             <EntityType Name="ZI_USER_VHType" sap:label="User Value Help" sap:value-list="true" sap:content-version="1">
@@ -870,6 +1094,20 @@
                     </Dependent>
                 </ReferentialConstraint>
             </Association>
+            <Association Name="assoc_7CB48AB80E7ECB967AEE9337EBDE3DA5" sap:content-version="1">
+                <End Type="cds_zui_ps_appropriationreq.AppropriationRequestType" Multiplicity="1" Role="FromRole_assoc_7CB48AB80E7ECB967AEE9337EBDE3DA5">
+                    <OnDelete Action="Cascade"/>
+                </End>
+                <End Type="cds_zui_ps_appropriationreq.ArActivitiesType" Multiplicity="*" Role="ToRole_assoc_7CB48AB80E7ECB967AEE9337EBDE3DA5"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_assoc_7CB48AB80E7ECB967AEE9337EBDE3DA5">
+                        <PropertyRef Name="ar_uuid"/>
+                    </Principal>
+                    <Dependent Role="ToRole_assoc_7CB48AB80E7ECB967AEE9337EBDE3DA5">
+                        <PropertyRef Name="ar_uuid"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
             <Association Name="assoc_2A1FD42212EBAC277E258ED05B893031" sap:content-version="1">
                 <End Type="cds_zui_ps_appropriationreq.AppropriationRequestType" Multiplicity="1" Role="FromRole_assoc_2A1FD42212EBAC277E258ED05B893031">
                     <OnDelete Action="Cascade"/>
@@ -880,7 +1118,7 @@
                         <PropertyRef Name="ar_uuid"/>
                     </Principal>
                     <Dependent Role="ToRole_assoc_2A1FD42212EBAC277E258ED05B893031">
-                        <PropertyRef Name="Ar_uuid"/>
+                        <PropertyRef Name="ar_uuid"/>
                     </Dependent>
                 </ReferentialConstraint>
             </Association>
@@ -894,9 +1132,13 @@
                         <PropertyRef Name="ar_uuid"/>
                     </Principal>
                     <Dependent Role="ToRole_assoc_1273197FEB3FC7381B80CF853E3B9E8D">
-                        <PropertyRef Name="Ar_uuid"/>
+                        <PropertyRef Name="ar_uuid"/>
                     </Dependent>
                 </ReferentialConstraint>
+            </Association>
+            <Association Name="assoc_F90CDB266F2F8A139366EC2903155DF4" sap:content-version="1">
+                <End Type="cds_zui_ps_appropriationreq.AppropriationRequestType" Multiplicity="1" Role="FromRole_assoc_F90CDB266F2F8A139366EC2903155DF4"/>
+                <End Type="cds_zui_ps_appropriationreq.ARProcessFlowType" Multiplicity="*" Role="ToRole_assoc_F90CDB266F2F8A139366EC2903155DF4"/>
             </Association>
             <Association Name="assoc_23C53F54A5C749BFE1A2B62A8FDF78D7" sap:content-version="1">
                 <End Type="cds_zui_ps_appropriationreq.AppropriationRequestType" Multiplicity="1" Role="FromRole_assoc_23C53F54A5C749BFE1A2B62A8FDF78D7"/>
@@ -962,6 +1204,14 @@
                     </Dependent>
                 </ReferentialConstraint>
             </Association>
+            <Association Name="assoc_070F1024522E96871E6237EEEB70E9B5" sap:content-version="1">
+                <End Type="cds_zui_ps_appropriationreq.ArActivitiesType" Multiplicity="1" Role="FromRole_assoc_070F1024522E96871E6237EEEB70E9B5"/>
+                <End Type="cds_zui_ps_appropriationreq.I_DraftAdministrativeDataType" Multiplicity="0..1" Role="ToRole_assoc_070F1024522E96871E6237EEEB70E9B5"/>
+            </Association>
+            <Association Name="assoc_777CAB9A5422855C3D30DBC2692D1E1C" sap:content-version="1">
+                <End Type="cds_zui_ps_appropriationreq.ArActivitiesType" Multiplicity="1" Role="FromRole_assoc_777CAB9A5422855C3D30DBC2692D1E1C"/>
+                <End Type="cds_zui_ps_appropriationreq.ArActivitiesType" Multiplicity="0..1" Role="ToRole_assoc_777CAB9A5422855C3D30DBC2692D1E1C"/>
+            </Association>
             <Association Name="assoc_2F1006215CE2002181B083199B943250" sap:content-version="1">
                 <End Type="cds_zui_ps_appropriationreq.ARApprovalTaskType" Multiplicity="1" Role="FromRole_assoc_2F1006215CE2002181B083199B943250"/>
                 <End Type="cds_zui_ps_appropriationreq.ZI_AR_MAT_SERV_APR_TSKType" Multiplicity="*" Role="ToRole_assoc_2F1006215CE2002181B083199B943250"/>
@@ -989,6 +1239,7 @@
                 <EntitySet Name="SAP__SignatureSet" EntityType="cds_zui_ps_appropriationreq.SAP__Signature" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
                 <EntitySet Name="SAP__ValueHelpSet" EntityType="cds_zui_ps_appropriationreq.SAP__ValueHelp" sap:content-version="1"/>
                 <EntitySet Name="C_PlantVH" EntityType="cds_zui_ps_appropriationreq.C_PlantVHType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+                <EntitySet Name="I_AssetClassStdVH" EntityType="cds_zui_ps_appropriationreq.I_AssetClassStdVHType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
                 <EntitySet Name="I_BusinessPartnerVH" EntityType="cds_zui_ps_appropriationreq.I_BusinessPartnerVHType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
                 <EntitySet Name="I_CompanyCodeVH" EntityType="cds_zui_ps_appropriationreq.I_CompanyCodeVHType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
                 <EntitySet Name="I_CostCenterVH" EntityType="cds_zui_ps_appropriationreq.I_CostCenterVHType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
@@ -1003,19 +1254,29 @@
                 <EntitySet Name="I_StatusCode" EntityType="cds_zui_ps_appropriationreq.I_StatusCodeType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
                 <EntitySet Name="I_UnitOfMeasureStdVH" EntityType="cds_zui_ps_appropriationreq.I_UnitOfMeasureStdVHType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
                 <EntitySet Name="I_WorkCenterVH" EntityType="cds_zui_ps_appropriationreq.I_WorkCenterVHType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+                <EntitySet Name="ARPrintPdf" EntityType="cds_zui_ps_appropriationreq.ARPrintPdfType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ARTatPdf" EntityType="cds_zui_ps_appropriationreq.ARTatPdfType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
                 <EntitySet Name="AppropriationRequest" EntityType="cds_zui_ps_appropriationreq.AppropriationRequestType" sap:content-version="1" sap:deletable-path="Delete_mc" sap:updatable-path="Update_mc"/>
+                <EntitySet Name="ArActivities" EntityType="cds_zui_ps_appropriationreq.ArActivitiesType" sap:content-version="1" sap:deletable-path="Delete_mc" sap:updatable-path="Update_mc"/>
                 <EntitySet Name="ArMaterials" EntityType="cds_zui_ps_appropriationreq.ArMaterialsType" sap:content-version="1" sap:deletable-path="Delete_mc" sap:updatable-path="Update_mc"/>
                 <EntitySet Name="ArServices" EntityType="cds_zui_ps_appropriationreq.ArServicesType" sap:content-version="1" sap:deletable-path="Delete_mc" sap:updatable-path="Update_mc"/>
                 <EntitySet Name="Approvals" EntityType="cds_zui_ps_appropriationreq.ApprovalsType" sap:creatable="false" sap:content-version="1" sap:deletable-path="Delete_mc" sap:updatable-path="Update_mc"/>
                 <EntitySet Name="ARApprovalTask" EntityType="cds_zui_ps_appropriationreq.ARApprovalTaskType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
                 <EntitySet Name="Comments" EntityType="cds_zui_ps_appropriationreq.CommentsType" sap:content-version="1" sap:deletable-path="Delete_mc" sap:updatable-path="Update_mc"/>
+                <EntitySet Name="ARProcessFlow" EntityType="cds_zui_ps_appropriationreq.ARProcessFlowType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
                 <EntitySet Name="ZI_AR_MAT_SERV_APR_TSK" EntityType="cds_zui_ps_appropriationreq.ZI_AR_MAT_SERV_APR_TSKType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
                 <EntitySet Name="ZI_AR_SERV_APR_TSK" EntityType="cds_zui_ps_appropriationreq.ZI_AR_SERV_APR_TSKType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZI_Asset_vh" EntityType="cds_zui_ps_appropriationreq.ZI_Asset_vhType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
                 <EntitySet Name="ZI_EQUIPMENT_VH" EntityType="cds_zui_ps_appropriationreq.ZI_EQUIPMENT_VHType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
                 <EntitySet Name="ZI_Investment_Res_VH" EntityType="cds_zui_ps_appropriationreq.ZI_Investment_Res_VHType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZI_OPS6_USERS_VH" EntityType="cds_zui_ps_appropriationreq.ZI_OPS6_USERS_VHType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZI_OPS7_USERS_VH" EntityType="cds_zui_ps_appropriationreq.ZI_OPS7_USERS_VHType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
                 <EntitySet Name="ZI_PlantSection_VH" EntityType="cds_zui_ps_appropriationreq.ZI_PlantSection_VHType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
                 <EntitySet Name="ZI_PriorityVH" EntityType="cds_zui_ps_appropriationreq.ZI_PriorityVHType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
                 <EntitySet Name="ZI_ProjectProfileVH" EntityType="cds_zui_ps_appropriationreq.ZI_ProjectProfileVHType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZI_PROJECT_NATURE_VH" EntityType="cds_zui_ps_appropriationreq.ZI_PROJECT_NATURE_VHType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZI_PS_Activity_VH" EntityType="cds_zui_ps_appropriationreq.ZI_PS_Activity_VHType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
+                <EntitySet Name="ZI_PS_ActvStatus_VH" EntityType="cds_zui_ps_appropriationreq.ZI_PS_ActvStatus_VHType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
                 <EntitySet Name="ZI_PS_Businessarea_VH" EntityType="cds_zui_ps_appropriationreq.ZI_PS_Businessarea_VHType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
                 <EntitySet Name="ZI_ps_company_vh" EntityType="cds_zui_ps_appropriationreq.ZI_ps_company_vhType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
                 <EntitySet Name="ZI_PS_JOBNATURE_VH" EntityType="cds_zui_ps_appropriationreq.ZI_PS_JOBNATURE_VHType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1"/>
@@ -1031,6 +1292,10 @@
                     <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_format"/>
                     <End EntitySet="SAP__FormatSet" Role="ToRole_to_format"/>
                 </AssociationSet>
+                <AssociationSet Name="assoc_777CAB9A5422855C3D30DBC2692D1E1C" Association="cds_zui_ps_appropriationreq.assoc_777CAB9A5422855C3D30DBC2692D1E1C" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ArActivities" Role="FromRole_assoc_777CAB9A5422855C3D30DBC2692D1E1C"/>
+                    <End EntitySet="ArActivities" Role="ToRole_assoc_777CAB9A5422855C3D30DBC2692D1E1C"/>
+                </AssociationSet>
                 <AssociationSet Name="assoc_9568058F744F22316D66F945DD442E6C" Association="cds_zui_ps_appropriationreq.assoc_9568058F744F22316D66F945DD442E6C" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
                     <End EntitySet="AppropriationRequest" Role="FromRole_assoc_9568058F744F22316D66F945DD442E6C"/>
                     <End EntitySet="Approvals" Role="ToRole_assoc_9568058F744F22316D66F945DD442E6C"/>
@@ -1042,6 +1307,10 @@
                 <AssociationSet Name="assoc_CF07570B86E9DDCF8669A4488805032D" Association="cds_zui_ps_appropriationreq.assoc_CF07570B86E9DDCF8669A4488805032D" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
                     <End EntitySet="Approvals" Role="FromRole_assoc_CF07570B86E9DDCF8669A4488805032D"/>
                     <End EntitySet="Approvals" Role="ToRole_assoc_CF07570B86E9DDCF8669A4488805032D"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_7CB48AB80E7ECB967AEE9337EBDE3DA5" Association="cds_zui_ps_appropriationreq.assoc_7CB48AB80E7ECB967AEE9337EBDE3DA5" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="AppropriationRequest" Role="FromRole_assoc_7CB48AB80E7ECB967AEE9337EBDE3DA5"/>
+                    <End EntitySet="ArActivities" Role="ToRole_assoc_7CB48AB80E7ECB967AEE9337EBDE3DA5"/>
                 </AssociationSet>
                 <AssociationSet Name="assoc_C193F2048531DDEBC2747091D4224FEC" Association="cds_zui_ps_appropriationreq.assoc_C193F2048531DDEBC2747091D4224FEC" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
                     <End EntitySet="ArServices" Role="FromRole_assoc_C193F2048531DDEBC2747091D4224FEC"/>
@@ -1055,9 +1324,17 @@
                     <End EntitySet="ARApprovalTask" Role="FromRole_assoc_2F1006215CE2002181B083199B943250"/>
                     <End EntitySet="ZI_AR_MAT_SERV_APR_TSK" Role="ToRole_assoc_2F1006215CE2002181B083199B943250"/>
                 </AssociationSet>
+                <AssociationSet Name="assoc_070F1024522E96871E6237EEEB70E9B5" Association="cds_zui_ps_appropriationreq.assoc_070F1024522E96871E6237EEEB70E9B5" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="ArActivities" Role="FromRole_assoc_070F1024522E96871E6237EEEB70E9B5"/>
+                    <End EntitySet="I_DraftAdministrativeData" Role="ToRole_assoc_070F1024522E96871E6237EEEB70E9B5"/>
+                </AssociationSet>
                 <AssociationSet Name="assoc_23C53F54A5C749BFE1A2B62A8FDF78D7" Association="cds_zui_ps_appropriationreq.assoc_23C53F54A5C749BFE1A2B62A8FDF78D7" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
                     <End EntitySet="AppropriationRequest" Role="FromRole_assoc_23C53F54A5C749BFE1A2B62A8FDF78D7"/>
                     <End EntitySet="I_DraftAdministrativeData" Role="ToRole_assoc_23C53F54A5C749BFE1A2B62A8FDF78D7"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_F90CDB266F2F8A139366EC2903155DF4" Association="cds_zui_ps_appropriationreq.assoc_F90CDB266F2F8A139366EC2903155DF4" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="AppropriationRequest" Role="FromRole_assoc_F90CDB266F2F8A139366EC2903155DF4"/>
+                    <End EntitySet="ARProcessFlow" Role="ToRole_assoc_F90CDB266F2F8A139366EC2903155DF4"/>
                 </AssociationSet>
                 <AssociationSet Name="to_tablecolumnsSet" Association="cds_zui_ps_appropriationreq.to_tablecolumns" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
                     <End EntitySet="SAP__MyDocumentDescriptions" Role="FromRole_to_tablecolumns"/>
@@ -1112,6 +1389,10 @@
                     <Parameter Name="IsActiveEntity" Type="Edm.Boolean" Mode="In" sap:label="Is active"/>
                     <Parameter Name="PreserveChanges" Type="Edm.Boolean" Mode="In" Nullable="true" sap:label="TRUE"/>
                 </FunctionImport>
+                <FunctionImport Name="loadStandardActivities" ReturnType="cds_zui_ps_appropriationreq.AppropriationRequestType" EntitySet="AppropriationRequest" m:HttpMethod="POST" sap:action-for="cds_zui_ps_appropriationreq.AppropriationRequestType" sap:applicable-path="loadStandardActivities_ac">
+                    <Parameter Name="ar_uuid" Type="Edm.Guid" Mode="In" sap:label="UUID"/>
+                    <Parameter Name="IsActiveEntity" Type="Edm.Boolean" Mode="In" sap:label="Is active"/>
+                </FunctionImport>
                 <FunctionImport Name="AppropriationRequestPrepare" ReturnType="cds_zui_ps_appropriationreq.DummyFunctionImportResult" m:HttpMethod="POST" sap:action-for="cds_zui_ps_appropriationreq.AppropriationRequestType">
                     <Parameter Name="ar_uuid" Type="Edm.Guid" Mode="In" sap:label="UUID"/>
                     <Parameter Name="IsActiveEntity" Type="Edm.Boolean" Mode="In" sap:label="Is active"/>
@@ -1129,10 +1410,33 @@
                     <Parameter Name="ar_uuid" Type="Edm.Guid" Mode="In" sap:label="UUID"/>
                     <Parameter Name="IsActiveEntity" Type="Edm.Boolean" Mode="In" sap:label="Is active"/>
                 </FunctionImport>
-                <FunctionImport Name="calculatetotalprice" ReturnType="cds_zui_ps_appropriationreq.ArMaterialsType" EntitySet="ArMaterials" m:HttpMethod="GET" sap:action-for="cds_zui_ps_appropriationreq.ArMaterialsType">
-                    <Parameter Name="Ar_uuid" Type="Edm.Guid" Mode="In" sap:label="UUID"/>
-                    <Parameter Name="ArMatPos" Type="Edm.Guid" Mode="In" sap:label="UUID"/>
+                <FunctionImport Name="cancelActivity" ReturnType="cds_zui_ps_appropriationreq.ArActivitiesType" EntitySet="ArActivities" m:HttpMethod="POST" sap:action-for="cds_zui_ps_appropriationreq.ArActivitiesType" sap:applicable-path="cancelActivity_ac">
+                    <Parameter Name="ar_uuid" Type="Edm.Guid" Mode="In" sap:label="UUID"/>
+                    <Parameter Name="ArActvPos" Type="Edm.Guid" Mode="In" sap:label="UUID"/>
                     <Parameter Name="IsActiveEntity" Type="Edm.Boolean" Mode="In" sap:label="Is active"/>
+                    <Parameter Name="Remarks" Type="Edm.String" Mode="In" MaxLength="255" Nullable="true" sap:label="Reason for Cancellation"/>
+                </FunctionImport>
+                <FunctionImport Name="completeActivity" ReturnType="cds_zui_ps_appropriationreq.ArActivitiesType" EntitySet="ArActivities" m:HttpMethod="POST" sap:action-for="cds_zui_ps_appropriationreq.ArActivitiesType" sap:applicable-path="completeActivity_ac">
+                    <Parameter Name="ar_uuid" Type="Edm.Guid" Mode="In" sap:label="UUID"/>
+                    <Parameter Name="ArActvPos" Type="Edm.Guid" Mode="In" sap:label="UUID"/>
+                    <Parameter Name="IsActiveEntity" Type="Edm.Boolean" Mode="In" sap:label="Is active"/>
+                    <Parameter Name="ActualFinish" Type="Edm.DateTimeOffset" Mode="In" Precision="0" Nullable="true" sap:label="Actual Finish (blank = now)"/>
+                    <Parameter Name="Remarks" Type="Edm.String" Mode="In" MaxLength="255" Nullable="true" sap:label="Remarks"/>
+                </FunctionImport>
+                <FunctionImport Name="startActivity" ReturnType="cds_zui_ps_appropriationreq.ArActivitiesType" EntitySet="ArActivities" m:HttpMethod="POST" sap:action-for="cds_zui_ps_appropriationreq.ArActivitiesType" sap:applicable-path="startActivity_ac">
+                    <Parameter Name="ar_uuid" Type="Edm.Guid" Mode="In" sap:label="UUID"/>
+                    <Parameter Name="ArActvPos" Type="Edm.Guid" Mode="In" sap:label="UUID"/>
+                    <Parameter Name="IsActiveEntity" Type="Edm.Boolean" Mode="In" sap:label="Is active"/>
+                    <Parameter Name="ActualStart" Type="Edm.DateTimeOffset" Mode="In" Precision="0" Nullable="true" sap:label="Actual Start (blank = now)"/>
+                    <Parameter Name="Remarks" Type="Edm.String" Mode="In" MaxLength="255" Nullable="true" sap:label="Remarks"/>
+                </FunctionImport>
+                <FunctionImport Name="updateProgress" ReturnType="cds_zui_ps_appropriationreq.ArActivitiesType" EntitySet="ArActivities" m:HttpMethod="POST" sap:action-for="cds_zui_ps_appropriationreq.ArActivitiesType" sap:applicable-path="updateProgress_ac">
+                    <Parameter Name="ar_uuid" Type="Edm.Guid" Mode="In" sap:label="UUID"/>
+                    <Parameter Name="ArActvPos" Type="Edm.Guid" Mode="In" sap:label="UUID"/>
+                    <Parameter Name="IsActiveEntity" Type="Edm.Boolean" Mode="In" sap:label="Is active"/>
+                    <Parameter Name="PercentComplete" Type="Edm.Byte" Mode="In" Nullable="true" sap:label="% Complete (0 = no change)"/>
+                    <Parameter Name="ExpectedFinish" Type="Edm.DateTimeOffset" Mode="In" Precision="0" Nullable="true" sap:label="Expected Finish (blank = no change)"/>
+                    <Parameter Name="Remarks" Type="Edm.String" Mode="In" MaxLength="255" Nullable="true" sap:label="Remarks (blank = no change)"/>
                 </FunctionImport>
             </EntityContainer>
             <Annotations Target="cds_zui_ps_appropriationreq.cds_zui_ps_appropriationreq_Entities/AppropriationRequest" xmlns="http://docs.oasis-open.org/odata/ns/edm">
@@ -1150,8 +1454,10 @@
                             <Collection>
                                 <PropertyPath>ApproveAR_ac</PropertyPath>
                                 <PropertyPath>Edit_ac</PropertyPath>
+                                <PropertyPath>loadStandardActivities_ac</PropertyPath>
                                 <PropertyPath>RejectAR_ac</PropertyPath>
                                 <PropertyPath>submitForApproval_ac</PropertyPath>
+                                <PropertyPath>ApplicantNumber_fc</PropertyPath>
                                 <PropertyPath>approveprojectcost_fc</PropertyPath>
                                 <PropertyPath>ArCountry_fc</PropertyPath>
                                 <PropertyPath>ArName_fc</PropertyPath>
@@ -1170,6 +1476,7 @@
                                 <PropertyPath>Expectedsavannum_fc</PropertyPath>
                                 <PropertyPath>Expectedstartdate_fc</PropertyPath>
                                 <PropertyPath>Expectedstartend_fc</PropertyPath>
+                                <PropertyPath>FinalAssetClass_fc</PropertyPath>
                                 <PropertyPath>InvestementReason_fc</PropertyPath>
                                 <PropertyPath>Jobbenefits_fc</PropertyPath>
                                 <PropertyPath>Laborcharge_fc</PropertyPath>
@@ -1177,7 +1484,9 @@
                                 <PropertyPath>Paybackmonth_fc</PropertyPath>
                                 <PropertyPath>Paybackyear_fc</PropertyPath>
                                 <PropertyPath>PersonResponsible_fc</PropertyPath>
+                                <PropertyPath>PersonResponsibleNumber_fc</PropertyPath>
                                 <PropertyPath>Plant_fc</PropertyPath>
+                                <PropertyPath>ProjectNature_fc</PropertyPath>
                                 <PropertyPath>ProjectProfile_fc</PropertyPath>
                                 <PropertyPath>ReqBusinessArea_fc</PropertyPath>
                                 <PropertyPath>ReqCostCenter_fc</PropertyPath>
@@ -1201,9 +1510,17 @@
                                 <PropertyPath>ZJobnature_fc</PropertyPath>
                                 <PropertyPath>Delete_mc</PropertyPath>
                                 <PropertyPath>Update_mc</PropertyPath>
+                                <PropertyPath>to_ArActivities_oc</PropertyPath>
                                 <PropertyPath>to_ArMaterials_oc</PropertyPath>
                                 <PropertyPath>to_ArServices_oc</PropertyPath>
                                 <PropertyPath>AR_Longtext</PropertyPath>
+                                <PropertyPath>ActvTotal</PropertyPath>
+                                <PropertyPath>ActvCompleted</PropertyPath>
+                                <PropertyPath>ActvRemaining</PropertyPath>
+                                <PropertyPath>ActvInProgress</PropertyPath>
+                                <PropertyPath>ActvNotStarted</PropertyPath>
+                                <PropertyPath>ActvOverdue</PropertyPath>
+                                <PropertyPath>ActvProgress</PropertyPath>
                             </Collection>
                         </PropertyValue>
                         <PropertyValue Property="FilterExpressionRestrictions">
@@ -1249,6 +1566,14 @@
                                     </PropertyValue>
                                 </Record>
                                 <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_ArActivities"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Path="to_ArActivities_oc"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
                                     <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_ArMaterials"/>
                                     <PropertyValue Property="InsertRestrictions">
                                         <Record>
@@ -1261,6 +1586,14 @@
                                     <PropertyValue Property="InsertRestrictions">
                                         <Record>
                                             <PropertyValue Property="Insertable" Path="to_ArServices_oc"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_ProcessFlow"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
                                         </Record>
                                     </PropertyValue>
                                 </Record>
@@ -1277,8 +1610,10 @@
                             <Collection>
                                 <PropertyPath>ApproveAR_ac</PropertyPath>
                                 <PropertyPath>Edit_ac</PropertyPath>
+                                <PropertyPath>loadStandardActivities_ac</PropertyPath>
                                 <PropertyPath>RejectAR_ac</PropertyPath>
                                 <PropertyPath>submitForApproval_ac</PropertyPath>
+                                <PropertyPath>ApplicantNumber_fc</PropertyPath>
                                 <PropertyPath>approveprojectcost_fc</PropertyPath>
                                 <PropertyPath>ArCountry_fc</PropertyPath>
                                 <PropertyPath>ArName_fc</PropertyPath>
@@ -1297,6 +1632,7 @@
                                 <PropertyPath>Expectedsavannum_fc</PropertyPath>
                                 <PropertyPath>Expectedstartdate_fc</PropertyPath>
                                 <PropertyPath>Expectedstartend_fc</PropertyPath>
+                                <PropertyPath>FinalAssetClass_fc</PropertyPath>
                                 <PropertyPath>InvestementReason_fc</PropertyPath>
                                 <PropertyPath>Jobbenefits_fc</PropertyPath>
                                 <PropertyPath>Laborcharge_fc</PropertyPath>
@@ -1304,7 +1640,9 @@
                                 <PropertyPath>Paybackmonth_fc</PropertyPath>
                                 <PropertyPath>Paybackyear_fc</PropertyPath>
                                 <PropertyPath>PersonResponsible_fc</PropertyPath>
+                                <PropertyPath>PersonResponsibleNumber_fc</PropertyPath>
                                 <PropertyPath>Plant_fc</PropertyPath>
+                                <PropertyPath>ProjectNature_fc</PropertyPath>
                                 <PropertyPath>ProjectProfile_fc</PropertyPath>
                                 <PropertyPath>ReqBusinessArea_fc</PropertyPath>
                                 <PropertyPath>ReqCostCenter_fc</PropertyPath>
@@ -1328,9 +1666,17 @@
                                 <PropertyPath>ZJobnature_fc</PropertyPath>
                                 <PropertyPath>Delete_mc</PropertyPath>
                                 <PropertyPath>Update_mc</PropertyPath>
+                                <PropertyPath>to_ArActivities_oc</PropertyPath>
                                 <PropertyPath>to_ArMaterials_oc</PropertyPath>
                                 <PropertyPath>to_ArServices_oc</PropertyPath>
                                 <PropertyPath>AR_Longtext</PropertyPath>
+                                <PropertyPath>ActvTotal</PropertyPath>
+                                <PropertyPath>ActvCompleted</PropertyPath>
+                                <PropertyPath>ActvRemaining</PropertyPath>
+                                <PropertyPath>ActvInProgress</PropertyPath>
+                                <PropertyPath>ActvNotStarted</PropertyPath>
+                                <PropertyPath>ActvOverdue</PropertyPath>
+                                <PropertyPath>ActvProgress</PropertyPath>
                             </Collection>
                         </PropertyValue>
                     </Record>
@@ -1406,6 +1752,99 @@
                     <Record>
                         <PropertyValue Property="NonSortableProperties">
                             <Collection>
+                                <PropertyPath>Delete_mc</PropertyPath>
+                                <PropertyPath>Update_mc</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.cds_zui_ps_appropriationreq_Entities/ArActivities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.DraftNode">
+                    <Record/>
+                </Annotation>
+                <Annotation Term="Common.DraftActivationVia">
+                    <Collection>
+                        <String>cds_zui_ps_appropriationreq.cds_zui_ps_appropriationreq_Entities/AppropriationRequest</String>
+                    </Collection>
+                </Annotation>
+                <Annotation Term="Capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonFilterableProperties">
+                            <Collection>
+                                <PropertyPath>cancelActivity_ac</PropertyPath>
+                                <PropertyPath>completeActivity_ac</PropertyPath>
+                                <PropertyPath>startActivity_ac</PropertyPath>
+                                <PropertyPath>updateProgress_ac</PropertyPath>
+                                <PropertyPath>ActivityCode_fc</PropertyPath>
+                                <PropertyPath>Description_fc</PropertyPath>
+                                <PropertyPath>IsMilestone_fc</PropertyPath>
+                                <PropertyPath>IsNewActivity_fc</PropertyPath>
+                                <PropertyPath>Delete_mc</PropertyPath>
+                                <PropertyPath>Update_mc</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="DraftEntityCreationDateTime"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SingleRange"/>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="DraftEntityLastChangeDateTime"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SingleRange"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="DraftAdministrativeData"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="SiblingEntity"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_Parent"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="SAP__core.OptimisticConcurrency">
+                    <Collection/>
+                </Annotation>
+                <Annotation Term="Capabilities.SortRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonSortableProperties">
+                            <Collection>
+                                <PropertyPath>cancelActivity_ac</PropertyPath>
+                                <PropertyPath>completeActivity_ac</PropertyPath>
+                                <PropertyPath>startActivity_ac</PropertyPath>
+                                <PropertyPath>updateProgress_ac</PropertyPath>
+                                <PropertyPath>ActivityCode_fc</PropertyPath>
+                                <PropertyPath>Description_fc</PropertyPath>
+                                <PropertyPath>IsMilestone_fc</PropertyPath>
+                                <PropertyPath>IsNewActivity_fc</PropertyPath>
                                 <PropertyPath>Delete_mc</PropertyPath>
                                 <PropertyPath>Update_mc</PropertyPath>
                             </Collection>
@@ -1587,6 +2026,26 @@
                     </Record>
                 </Annotation>
             </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.AppropriationRequestType/CreatedBy" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Created By"/>
+                        <PropertyValue Property="CollectionPath" String="ZI_USER_VH"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="CreatedBy"/>
+                                    <PropertyValue Property="ValueListProperty" String="UserID"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="UserDescription"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
             <Annotations Target="cds_zui_ps_appropriationreq.AppropriationRequestType/InvestementReason" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="Common.ValueList">
                     <Record>
@@ -1710,6 +2169,9 @@
                                 </Record>
                                 <Record Type="Common.ValueListParameterDisplayOnly">
                                     <PropertyValue Property="ValueListProperty" String="Description"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Plant"/>
                                 </Record>
                             </Collection>
                         </PropertyValue>
@@ -1917,6 +2379,10 @@
                                     <PropertyValue Property="LocalDataProperty" PropertyPath="ResponsibleCostCenter"/>
                                     <PropertyValue Property="ValueListProperty" String="CostCenter"/>
                                 </Record>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="ResponsibleProfitCenter"/>
+                                    <PropertyValue Property="ValueListProperty" String="ProfitCenter"/>
+                                </Record>
                                 <Record Type="Common.ValueListParameterDisplayOnly">
                                     <PropertyValue Property="ValueListProperty" String="ControllingArea_Text"/>
                                 </Record>
@@ -1940,9 +2406,6 @@
                                 </Record>
                                 <Record Type="Common.ValueListParameterDisplayOnly">
                                     <PropertyValue Property="ValueListProperty" String="ValidityStartDate"/>
-                                </Record>
-                                <Record Type="Common.ValueListParameterDisplayOnly">
-                                    <PropertyValue Property="ValueListProperty" String="ProfitCenter"/>
                                 </Record>
                             </Collection>
                         </PropertyValue>
@@ -2005,6 +2468,10 @@
                                     <PropertyValue Property="LocalDataProperty" PropertyPath="ResponsibleBusinessArea"/>
                                     <PropertyValue Property="ValueListProperty" String="BusinessArea"/>
                                 </Record>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Plant"/>
+                                    <PropertyValue Property="ValueListProperty" String="Plant"/>
+                                </Record>
                                 <Record Type="Common.ValueListParameterDisplayOnly">
                                     <PropertyValue Property="ValueListProperty" String="Description"/>
                                 </Record>
@@ -2050,6 +2517,10 @@
                                 <Record Type="Common.ValueListParameterInOut">
                                     <PropertyValue Property="LocalDataProperty" PropertyPath="ARPriority"/>
                                     <PropertyValue Property="ValueListProperty" String="PriorityCode"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Requestnature"/>
+                                    <PropertyValue Property="ValueListProperty" String="reqNat"/>
                                 </Record>
                                 <Record Type="Common.ValueListParameterDisplayOnly">
                                     <PropertyValue Property="ValueListProperty" String="PriorityCodeName"/>
@@ -2134,6 +2605,74 @@
                     </Record>
                 </Annotation>
             </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.AppropriationRequestType/Assetclass" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Asset Class"/>
+                        <PropertyValue Property="CollectionPath" String="I_AssetClassStdVH"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Assetclass"/>
+                                    <PropertyValue Property="ValueListProperty" String="AssetClass"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="AssetClass_Text"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.AppropriationRequestType/FinalAssetClass" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Asset Class"/>
+                        <PropertyValue Property="CollectionPath" String="I_AssetClassStdVH"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="FinalAssetClass"/>
+                                    <PropertyValue Property="ValueListProperty" String="AssetClass"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="AssetClass_Text"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.AppropriationRequestType/AUC" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Asset"/>
+                        <PropertyValue Property="CollectionPath" String="ZI_Asset_vh"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="ResponsibleCompCode"/>
+                                    <PropertyValue Property="ValueListProperty" String="CompanyCode"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="AUC"/>
+                                    <PropertyValue Property="ValueListProperty" String="MainAssetNumber"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Assetclass"/>
+                                    <PropertyValue Property="ValueListProperty" String="AssetClass"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="AssetName"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
             <Annotations Target="cds_zui_ps_appropriationreq.AppropriationRequestType/workcenter" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="Common.ValueList">
                     <Record>
@@ -2144,20 +2683,20 @@
                             <Collection>
                                 <Record Type="Common.ValueListParameterInOut">
                                     <PropertyValue Property="LocalDataProperty" PropertyPath="workcenter"/>
-                                    <PropertyValue Property="ValueListProperty" String="WorkCenterInternalID"/>
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenter"/>
                                 </Record>
                                 <Record Type="Common.ValueListParameterInOut">
                                     <PropertyValue Property="LocalDataProperty" PropertyPath="Plant"/>
                                     <PropertyValue Property="ValueListProperty" String="Plant"/>
                                 </Record>
                                 <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterInternalID"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
                                     <PropertyValue Property="ValueListProperty" String="WorkCenterInternalID_Text"/>
                                 </Record>
                                 <Record Type="Common.ValueListParameterDisplayOnly">
                                     <PropertyValue Property="ValueListProperty" String="WorkCenterTypeCode"/>
-                                </Record>
-                                <Record Type="Common.ValueListParameterDisplayOnly">
-                                    <PropertyValue Property="ValueListProperty" String="WorkCenter"/>
                                 </Record>
                                 <Record Type="Common.ValueListParameterDisplayOnly">
                                     <PropertyValue Property="ValueListProperty" String="WorkCenterIsToBeDeleted"/>
@@ -2297,6 +2836,10 @@
                                 <Record Type="Common.ValueListParameterDisplayOnly">
                                     <PropertyValue Property="ValueListProperty" String="StandardWorkFormulaParamGroup"/>
                                 </Record>
+                                <Record Type="Common.ValueListParameterConstant">
+                                    <PropertyValue Property="Constant" String="0005"/>
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterCategoryCode"/>
+                                </Record>
                             </Collection>
                         </PropertyValue>
                     </Record>
@@ -2337,6 +2880,9 @@
                                 <Record Type="Common.ValueListParameterInOut">
                                     <PropertyValue Property="LocalDataProperty" PropertyPath="Requestnature"/>
                                     <PropertyValue Property="ValueListProperty" String="RequestNature"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="RequestNatureName"/>
                                 </Record>
                             </Collection>
                         </PropertyValue>
@@ -2659,6 +3205,303 @@
                     </Record>
                 </Annotation>
             </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.AppropriationRequestType/PersonResponsibleNumber" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="No. of Person Resp."/>
+                        <PropertyValue Property="CollectionPath" String="ZI_OPS6_USERS_VH"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="PersonResponsibleNumber"/>
+                                    <PropertyValue Property="ValueListProperty" String="Vernr"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Verna"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="SUsrnam"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.AppropriationRequestType/ApplicantNumber" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Applicant no."/>
+                        <PropertyValue Property="CollectionPath" String="ZI_OPS7_USERS_VH"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="ApplicantNumber"/>
+                                    <PropertyValue Property="ValueListProperty" String="Astnr"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Astna"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.AppropriationRequestType/ProjectNature" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Project Nature"/>
+                        <PropertyValue Property="CollectionPath" String="ZI_PROJECT_NATURE_VH"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="ProjectNature"/>
+                                    <PropertyValue Property="ValueListProperty" String="ProjectNature"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueListWithFixedValues"/>
+            </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.ArActivitiesType/ActivityCode" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Activity Code"/>
+                        <PropertyValue Property="CollectionPath" String="ZI_PS_Activity_VH"/>
+                        <PropertyValue Property="SearchSupported" Bool="false"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="ActivityCode"/>
+                                    <PropertyValue Property="ValueListProperty" String="ActivityCode"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterIn">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Plant"/>
+                                    <PropertyValue Property="ValueListProperty" String="Plant"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterIn">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="RequestNature"/>
+                                    <PropertyValue Property="ValueListProperty" String="RequestNature"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Description"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="ActivityOwner"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="IsMilestone"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenter"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="StandardDuration"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="SortOrder"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.ArActivitiesType/WorkCenter" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Work Center"/>
+                        <PropertyValue Property="CollectionPath" String="I_WorkCenterVH"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="WorkCenter"/>
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenter"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterIn">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Plant"/>
+                                    <PropertyValue Property="ValueListProperty" String="Plant"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterInternalID"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterInternalID_Text"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterTypeCode"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterIsToBeDeleted"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterIsLocked"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterIsMntndForCosting"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterIsMntndForScheduling"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="NumberOfConfirmationSlips"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterCategoryCode"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterLocation"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterLocationGroup"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterUsage"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterResponsible"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="SupplyArea"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="CapacityInternalID"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="MachineType"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="OperationControlProfile"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="MatlCompIsMarkedForBackflush"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterSetupType"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="FreeDefinedTableFieldSemantic"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="ObjectInternalID"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="StandardTextInternalID"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="EmployeeWageType"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="EmployeeWageGroup"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="EmployeeSuitability"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="NumberOfTimeTickets"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="PlanVersion"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="ValidityStartDate"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="ValidityEndDate"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="StandardTextIDIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="EmployeeWageTypeIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="NmbrOfTimeTicketsIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="EmployeeWageGroupIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="EmplSuitabilityIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterSetpTypeIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="OpControlProfileIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="NumberOfConfSlipsIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStdQueueDurnUnit"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStandardQueueDurn"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterMinimumQueueDurnUnit"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterMinimumQueueDuration"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStandardWorkQtyUnit1"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStandardWorkQtyUnit2"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStandardWorkQtyUnit3"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStandardWorkQtyUnit4"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStandardWorkQtyUnit5"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStandardWorkQtyUnit6"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="StandardWorkQuantityUnit"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="StandardWorkFormulaParamGroup"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterConstant">
+                                    <PropertyValue Property="Constant" String="0005"/>
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterCategoryCode"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.ArActivitiesType/Status" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Activity Status"/>
+                        <PropertyValue Property="CollectionPath" String="ZI_PS_ActvStatus_VH"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Status"/>
+                                    <PropertyValue Property="ValueListProperty" String="Status"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="StatusText"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.ValueListWithFixedValues"/>
+            </Annotations>
             <Annotations Target="cds_zui_ps_appropriationreq.ArMaterialsType/Material" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="Common.ValueList">
                     <Record>
@@ -2755,6 +3598,177 @@
                     </Record>
                 </Annotation>
             </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.ArMaterialsType/WorkCenter" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Work Center"/>
+                        <PropertyValue Property="CollectionPath" String="I_WorkCenterVH"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="WorkCenter"/>
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenter"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterInternalID"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterInternalID_Text"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterTypeCode"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterIsToBeDeleted"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterIsLocked"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterIsMntndForCosting"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterIsMntndForScheduling"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="NumberOfConfirmationSlips"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterCategoryCode"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterLocation"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterLocationGroup"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterUsage"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterResponsible"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Plant"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="SupplyArea"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="CapacityInternalID"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="MachineType"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="OperationControlProfile"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="MatlCompIsMarkedForBackflush"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterSetupType"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="FreeDefinedTableFieldSemantic"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="ObjectInternalID"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="StandardTextInternalID"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="EmployeeWageType"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="EmployeeWageGroup"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="EmployeeSuitability"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="NumberOfTimeTickets"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="PlanVersion"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="ValidityStartDate"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="ValidityEndDate"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="StandardTextIDIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="EmployeeWageTypeIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="NmbrOfTimeTicketsIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="EmployeeWageGroupIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="EmplSuitabilityIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterSetpTypeIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="OpControlProfileIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="NumberOfConfSlipsIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStdQueueDurnUnit"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStandardQueueDurn"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterMinimumQueueDurnUnit"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterMinimumQueueDuration"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStandardWorkQtyUnit1"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStandardWorkQtyUnit2"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStandardWorkQtyUnit3"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStandardWorkQtyUnit4"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStandardWorkQtyUnit5"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStandardWorkQtyUnit6"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="StandardWorkQuantityUnit"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="StandardWorkFormulaParamGroup"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterConstant">
+                                    <PropertyValue Property="Constant" String="0005"/>
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterCategoryCode"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
             <Annotations Target="cds_zui_ps_appropriationreq.ArServicesType/ServiceNumber" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="Common.ValueList">
                     <Record>
@@ -2766,6 +3780,13 @@
                                 <Record Type="Common.ValueListParameterInOut">
                                     <PropertyValue Property="LocalDataProperty" PropertyPath="ServiceNumber"/>
                                     <PropertyValue Property="ValueListProperty" String="ServiceNumber"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterIn">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="ServiceGroup"/>
+                                    <PropertyValue Property="ValueListProperty" String="ServiceGroup"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="BaseUOM"/>
                                 </Record>
                                 <Record Type="Common.ValueListParameterDisplayOnly">
                                     <PropertyValue Property="ValueListProperty" String="ServiceText"/>
@@ -2815,6 +3836,177 @@
                                 </Record>
                                 <Record Type="Common.ValueListParameterDisplayOnly">
                                     <PropertyValue Property="ValueListProperty" String="Currency_Text"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.ArServicesType/WorkCenter" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Work Center"/>
+                        <PropertyValue Property="CollectionPath" String="I_WorkCenterVH"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="WorkCenter"/>
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenter"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterInternalID"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterInternalID_Text"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterTypeCode"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterIsToBeDeleted"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterIsLocked"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterIsMntndForCosting"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterIsMntndForScheduling"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="NumberOfConfirmationSlips"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterCategoryCode"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterLocation"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterLocationGroup"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterUsage"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterResponsible"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Plant"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="SupplyArea"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="CapacityInternalID"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="MachineType"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="OperationControlProfile"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="MatlCompIsMarkedForBackflush"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterSetupType"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="FreeDefinedTableFieldSemantic"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="ObjectInternalID"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="StandardTextInternalID"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="EmployeeWageType"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="EmployeeWageGroup"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="EmployeeSuitability"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="NumberOfTimeTickets"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="PlanVersion"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="ValidityStartDate"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="ValidityEndDate"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="StandardTextIDIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="EmployeeWageTypeIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="NmbrOfTimeTicketsIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="EmployeeWageGroupIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="EmplSuitabilityIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterSetpTypeIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="OpControlProfileIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="NumberOfConfSlipsIsReferenced"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStdQueueDurnUnit"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStandardQueueDurn"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterMinimumQueueDurnUnit"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterMinimumQueueDuration"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStandardWorkQtyUnit1"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStandardWorkQtyUnit2"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStandardWorkQtyUnit3"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStandardWorkQtyUnit4"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStandardWorkQtyUnit5"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterStandardWorkQtyUnit6"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="StandardWorkQuantityUnit"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="StandardWorkFormulaParamGroup"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterConstant">
+                                    <PropertyValue Property="Constant" String="0005"/>
+                                    <PropertyValue Property="ValueListProperty" String="WorkCenterCategoryCode"/>
                                 </Record>
                             </Collection>
                         </PropertyValue>
@@ -2964,6 +4156,9 @@
                                 </Record>
                                 <Record Type="Common.ValueListParameterDisplayOnly">
                                     <PropertyValue Property="ValueListProperty" String="Description"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Plant"/>
                                 </Record>
                             </Collection>
                         </PropertyValue>
@@ -3224,6 +4419,9 @@
                                 <Record Type="Common.ValueListParameterDisplayOnly">
                                     <PropertyValue Property="ValueListProperty" String="PriorityCodeName"/>
                                 </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="reqNat"/>
+                                </Record>
                             </Collection>
                         </PropertyValue>
                     </Record>
@@ -3332,6 +4530,9 @@
                                 </Record>
                                 <Record Type="Common.ValueListParameterDisplayOnly">
                                     <PropertyValue Property="ValueListProperty" String="Description"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Plant"/>
                                 </Record>
                             </Collection>
                         </PropertyValue>
@@ -3565,6 +4766,9 @@
                                 <Record Type="Common.ValueListParameterInOut">
                                     <PropertyValue Property="LocalDataProperty" PropertyPath="Requestnature"/>
                                     <PropertyValue Property="ValueListProperty" String="RequestNature"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="RequestNatureName"/>
                                 </Record>
                             </Collection>
                         </PropertyValue>
@@ -3955,6 +5159,12 @@
                                     <PropertyValue Property="ValueListProperty" String="ServiceNumber"/>
                                 </Record>
                                 <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="ServiceGroup"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="BaseUOM"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
                                     <PropertyValue Property="ValueListProperty" String="ServiceText"/>
                                 </Record>
                             </Collection>
@@ -4014,11 +5224,20 @@
             <Annotations Target="cds_zui_ps_appropriationreq.AppropriationRequestType/to_Approvals" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="Common.Composition"/>
             </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.AppropriationRequestType/to_ArActivities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.Composition"/>
+            </Annotations>
             <Annotations Target="cds_zui_ps_appropriationreq.AppropriationRequestType/to_ArMaterials" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="Common.Composition"/>
             </Annotations>
             <Annotations Target="cds_zui_ps_appropriationreq.AppropriationRequestType/to_ArServices" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="Common.Composition"/>
+            </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.ArActivitiesType/DurationDays" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+            </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.ArActivitiesType/PlanStart" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
             </Annotations>
             <Annotations Target="cds_zui_ps_appropriationreq.cds_zui_ps_appropriationreq_Entities/RejectAR/Reason" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
@@ -4029,6 +5248,39 @@
                         <PropertyValue Property="NonFilterableProperties">
                             <Collection>
                                 <PropertyPath>AR_Longtext</PropertyPath>
+                                <PropertyPath>CMOApprover</PropertyPath>
+                                <PropertyPath>CMOApprovedAt</PropertyPath>
+                                <PropertyPath>CMOApproverTime</PropertyPath>
+                                <PropertyPath>TAXApprover</PropertyPath>
+                                <PropertyPath>TAXApprovedAt</PropertyPath>
+                                <PropertyPath>TAXApproverTime</PropertyPath>
+                                <PropertyPath>SHApprover</PropertyPath>
+                                <PropertyPath>SHApprovedAt</PropertyPath>
+                                <PropertyPath>SHApproverTime</PropertyPath>
+                                <PropertyPath>PHApprover</PropertyPath>
+                                <PropertyPath>PH2ApprovedAt</PropertyPath>
+                                <PropertyPath>PHApproverTime</PropertyPath>
+                                <PropertyPath>costingApprover</PropertyPath>
+                                <PropertyPath>costingApprovedAt</PropertyPath>
+                                <PropertyPath>CSApproverTime</PropertyPath>
+                                <PropertyPath>MDApprover</PropertyPath>
+                                <PropertyPath>MDApprovedAt</PropertyPath>
+                                <PropertyPath>MDApproverTime</PropertyPath>
+                                <PropertyPath>HODApprover</PropertyPath>
+                                <PropertyPath>HODApprovedAt</PropertyPath>
+                                <PropertyPath>HODApproverTime</PropertyPath>
+                                <PropertyPath>FHQApprover</PropertyPath>
+                                <PropertyPath>FHQApprovedAt</PropertyPath>
+                                <PropertyPath>FHQApproverTime</PropertyPath>
+                                <PropertyPath>FHPApprover</PropertyPath>
+                                <PropertyPath>FHPApprovedAt</PropertyPath>
+                                <PropertyPath>FHPApproverTime</PropertyPath>
+                                <PropertyPath>COMMApprover</PropertyPath>
+                                <PropertyPath>COMMApprovedAt</PropertyPath>
+                                <PropertyPath>COMMApproverTime</PropertyPath>
+                                <PropertyPath>UHApprover</PropertyPath>
+                                <PropertyPath>UHApprovedAt</PropertyPath>
+                                <PropertyPath>UHApproverTime</PropertyPath>
                             </Collection>
                         </PropertyValue>
                     </Record>
@@ -4062,6 +5314,85 @@
                         <PropertyValue Property="NonSortableProperties">
                             <Collection>
                                 <PropertyPath>AR_Longtext</PropertyPath>
+                                <PropertyPath>CMOApprover</PropertyPath>
+                                <PropertyPath>CMOApprovedAt</PropertyPath>
+                                <PropertyPath>CMOApproverTime</PropertyPath>
+                                <PropertyPath>TAXApprover</PropertyPath>
+                                <PropertyPath>TAXApprovedAt</PropertyPath>
+                                <PropertyPath>TAXApproverTime</PropertyPath>
+                                <PropertyPath>SHApprover</PropertyPath>
+                                <PropertyPath>SHApprovedAt</PropertyPath>
+                                <PropertyPath>SHApproverTime</PropertyPath>
+                                <PropertyPath>PHApprover</PropertyPath>
+                                <PropertyPath>PH2ApprovedAt</PropertyPath>
+                                <PropertyPath>PHApproverTime</PropertyPath>
+                                <PropertyPath>costingApprover</PropertyPath>
+                                <PropertyPath>costingApprovedAt</PropertyPath>
+                                <PropertyPath>CSApproverTime</PropertyPath>
+                                <PropertyPath>MDApprover</PropertyPath>
+                                <PropertyPath>MDApprovedAt</PropertyPath>
+                                <PropertyPath>MDApproverTime</PropertyPath>
+                                <PropertyPath>HODApprover</PropertyPath>
+                                <PropertyPath>HODApprovedAt</PropertyPath>
+                                <PropertyPath>HODApproverTime</PropertyPath>
+                                <PropertyPath>FHQApprover</PropertyPath>
+                                <PropertyPath>FHQApprovedAt</PropertyPath>
+                                <PropertyPath>FHQApproverTime</PropertyPath>
+                                <PropertyPath>FHPApprover</PropertyPath>
+                                <PropertyPath>FHPApprovedAt</PropertyPath>
+                                <PropertyPath>FHPApproverTime</PropertyPath>
+                                <PropertyPath>COMMApprover</PropertyPath>
+                                <PropertyPath>COMMApprovedAt</PropertyPath>
+                                <PropertyPath>COMMApproverTime</PropertyPath>
+                                <PropertyPath>UHApprover</PropertyPath>
+                                <PropertyPath>UHApprovedAt</PropertyPath>
+                                <PropertyPath>UHApproverTime</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.cds_zui_ps_appropriationreq_Entities/ARPrintPdf" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="PdfBase64"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SearchExpression"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.SortRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonSortableProperties">
+                            <Collection>
+                                <PropertyPath>PdfBase64</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.cds_zui_ps_appropriationreq_Entities/ARTatPdf" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.FilterRestrictions">
+                    <Record>
+                        <PropertyValue Property="FilterExpressionRestrictions">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="Property" PropertyPath="PdfBase64"/>
+                                    <PropertyValue Property="AllowedExpressions" String="SearchExpression"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Capabilities.SortRestrictions">
+                    <Record>
+                        <PropertyValue Property="NonSortableProperties">
+                            <Collection>
+                                <PropertyPath>PdfBase64</PropertyPath>
                             </Collection>
                         </PropertyValue>
                     </Record>
@@ -4155,6 +5486,13 @@
                     </Record>
                 </Annotation>
             </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.AppropriationRequestType" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.SemanticKey">
+                    <Collection>
+                        <PropertyPath>ar_uuid</PropertyPath>
+                    </Collection>
+                </Annotation>
+            </Annotations>
             <Annotations Target="cds_zui_ps_appropriationreq.I_CostCenterVHType" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="Common.SemanticKey">
                     <Collection>
@@ -4172,6 +5510,9 @@
                         <PropertyPath>ControllingArea</PropertyPath>
                     </Collection>
                 </Annotation>
+            </Annotations>
+            <Annotations Target="cds_zui_ps_appropriationreq.ARApprovalTaskType/ArNumberExt" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.SemanticObject" String="ZPSAR"/>
             </Annotations>
             <Annotations Target="cds_zui_ps_appropriationreq.cds_zui_ps_appropriationreq_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
                 <Annotation Term="Org.OData.Capabilities.V1.BatchSupport">

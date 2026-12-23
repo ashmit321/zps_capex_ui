@@ -40,6 +40,10 @@ server:
             metadataPath: ./webapp/localService/mainService/metadata.xml
             mockdataPath: ./webapp/localService/mainService/data
             generateMockData: true
-        annotations:
-          - localPath: ./webapp/localService/mainService/ZUI_PS_APPROPRIATIONREQ_02_VAN.xml
-            urlPath: /sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZUI_PS_APPROPRIATIONREQ_02_VAN',Version='0001')/$value/
+            resolveExternalServiceReferences: true
+        annotations: []
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**

@@ -186,6 +186,114 @@
                     </Record>
                 </Annotation>
             </Annotations>
+            <!-- Plan start, duration and plan finish are derived from each other by the backend.
+                 One side effect per source field: FE V2 puts all sources of a side effect in one field group
+                 and only fires it when focus leaves the whole group. -->
+            <Annotations Target="cds_zui_ps_appropriationreq.ArActivitiesType">
+                <!-- Backend fills the activity defaults from the standard activity picked in the F4 help -->
+                <Annotation Term="com.sap.vocabularies.Common.v1.SideEffects" Qualifier="ActivityDefaults">
+                    <Record Type="com.sap.vocabularies.Common.v1.SideEffectsType">
+                        <PropertyValue Property="SourceProperties">
+                            <Collection>
+                                <PropertyPath>ActivityCode</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="TargetProperties">
+                            <Collection>
+                                <String>Description</String>
+                                <String>ActivityOwner</String>
+                                <String>IsMilestone</String>
+                                <String>WorkCenter</String>
+                                <String>SortOrder</String>
+                                <String>PlanStart</String>
+                                <String>DurationDays</String>
+                                <String>PlanFinish</String>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="com.sap.vocabularies.Common.v1.SideEffects" Qualifier="ActivityPlanStart">
+                    <Record Type="com.sap.vocabularies.Common.v1.SideEffectsType">
+                        <PropertyValue Property="SourceProperties">
+                            <Collection>
+                                <PropertyPath>PlanStart</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="TargetProperties">
+                            <Collection>
+                                <String>DurationDays</String>
+                                <String>PlanFinish</String>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="com.sap.vocabularies.Common.v1.SideEffects" Qualifier="ActivityDuration">
+                    <Record Type="com.sap.vocabularies.Common.v1.SideEffectsType">
+                        <PropertyValue Property="SourceProperties">
+                            <Collection>
+                                <PropertyPath>DurationDays</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="TargetProperties">
+                            <Collection>
+                                <String>PlanStart</String>
+                                <String>PlanFinish</String>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="com.sap.vocabularies.Common.v1.SideEffects" Qualifier="ActivityPlanFinish">
+                    <Record Type="com.sap.vocabularies.Common.v1.SideEffectsType">
+                        <PropertyValue Property="SourceProperties">
+                            <Collection>
+                                <PropertyPath>PlanFinish</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="TargetProperties">
+                            <Collection>
+                                <String>PlanStart</String>
+                                <String>DurationDays</String>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <!-- Backend switches the row's field control when New Activity is ticked/unticked -->
+                <Annotation Term="com.sap.vocabularies.Common.v1.SideEffects" Qualifier="NewActivity">
+                    <Record Type="com.sap.vocabularies.Common.v1.SideEffectsType">
+                        <PropertyValue Property="SourceProperties">
+                            <Collection>
+                                <PropertyPath>IsNewActivity</PropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                        <PropertyValue Property="TargetProperties">
+                            <Collection>
+                                <String>ActivityCode</String>
+                                <String>Description</String>
+                                <String>IsMilestone</String>
+                                <String>SortOrder</String>
+                                <String>PlanStart</String>
+                                <String>PlanFinish</String>
+                                <String>ActivityCode_fc</String>
+                                <String>Description_fc</String>
+                                <String>IsMilestone_fc</String>
+                                <String>IsNewActivity_fc</String>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <!-- Reload the Activities table after the backend copies in the standard activities -->
+            <Annotations Target="cds_zui_ps_appropriationreq.cds_zui_ps_appropriationreq_Entities/loadStandardActivities">
+                <Annotation Term="com.sap.vocabularies.Common.v1.SideEffects" Qualifier="RefreshActivitiesOnLoad">
+                    <Record Type="com.sap.vocabularies.Common.v1.SideEffectsType">
+                        <PropertyValue Property="TargetEntities">
+                            <Collection>
+                                <NavigationPropertyPath>to_ArActivities</NavigationPropertyPath>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
         </Schema>
     </edmx:DataServices>
 </edmx:Edmx>
